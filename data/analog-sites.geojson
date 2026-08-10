@@ -27,7 +27,7 @@
         "crew": "6–7",
         "duration": "2–3 weeks (rotating field season)",
         "url": "https://mdrs.marssociety.org/",
-        "summary": "The longest-running and most heavily used Mars surface analog in the world, on the San Rafael Swell about 11 km northwest of Hanksville, Utah. Rotating crews live in a two-storey cylindrical Hab with a GreenHab, Science Dome, RAM and observatories, running a full field season of 2–3 week missions with mandatory EVA suits, airlock protocol and daily reporting to a remote mission support team. Its published crew reports form the single largest continuous body of analog operations data anywhere.",
+        "summary": "The most used Mars surface analog in the world, on the San Rafael Swell 11 km northwest of Hanksville, Utah. Rotating crews run 2 to 3 week missions with suits, airlock protocol and daily reports to remote mission support. Its crew reports form the largest continuous body of analog operations data anywhere.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -69,7 +69,7 @@
         "crew": "6–7",
         "duration": "1 week – 100 days",
         "url": "https://www.marssociety.org/",
-        "summary": "The first Mars analog habitat ever built, deployed in 2000 on the northern rim of the Haughton impact crater on Devon Island in the Canadian high Arctic — the largest uninhabited island on Earth. Its 2007 Mars Arctic 365 lineage and the 2007 four-month campaign remain among the most demanding analog deployments attempted: genuine polar isolation, no possibility of evacuation for days, and impact-crater geology that is a legitimate planetary analog rather than a stand-in.",
+        "summary": "The first Mars analog habitat ever built, placed in 2000 on the rim of the Haughton impact crater on Devon Island. Real polar isolation, no evacuation for days, and impact geology that is a true planetary analog. The 2007 campaign ran four months.",
         "scores": {
           "isolation": 5,
           "environment": 5,
@@ -111,7 +111,7 @@
         "crew": "10–40 (field camp)",
         "duration": "4–8 week summer campaigns",
         "url": "https://www.marsinstitute.no/hmp",
-        "summary": "An international field research station on the Haughton impact crater, Devon Island, run since 1997 and supported principally by NASA. HMP is the flagship of the \"field campaign\" model: pressurised rover prototypes, drills, spacesuit and EVA hardware, telemedicine and traverse planning are tested against real Arctic logistics. Crews are genuinely remote, but the emphasis is on hardware and operations rather than sealed habitation.",
+        "summary": "An international field station on the Haughton impact crater, Devon Island, running since 1997 with NASA support. Crews test pressurized rovers, drills, suits, telemedicine and traverse planning against real Arctic logistics. The focus is hardware and operations rather than sealed habitation.",
         "scores": {
           "isolation": 5,
           "environment": 5,
@@ -153,7 +153,7 @@
         "crew": "4 (6 for short runs)",
         "duration": "30–45 days, up to 6 months capability",
         "url": "https://www.nasa.gov/analogs/hera",
-        "summary": "A three-storey sealed habitat inside Building 220 at Johnson Space Center, purpose-built as an isolation, confinement and remote-conditions testbed. Configurable for deep-space transit, lunar surface, Mars surface or hybrid scenarios, with imposed communication delay, virtual EVAs, continuous physiological and behavioural monitoring, and an agency flight-control and flight-surgeon structure. It has essentially no environmental analogy — and that is deliberate: HERA isolates the human variables.",
+        "summary": "A three-story sealed habitat inside Building 220 at Johnson Space Center, built to isolate the human variables. Crews of four serve 30 to 45 days under imposed comms delay, virtual EVAs and continuous physiological monitoring. Environmental analogy is near zero, and that is deliberate.",
         "scores": {
           "isolation": 5,
           "environment": 1,
@@ -195,7 +195,7 @@
         "crew": "4",
         "duration": "378 days (1 Mars-surface year analog)",
         "url": "https://www.nasa.gov/humans-in-space/chapea/",
-        "summary": "The Crew Health and Performance Exploration Analog: a 3D-printed 158 m² habitat produced by ICON to a Bjarke Ingels Group design, sited inside a hangar at JSC with an adjoining sand yard for simulated surface EVAs. Crews serve a full 378-day Mars surface year under 22-minute one-way communication delay, resource restriction and a scripted degradation of consumables. The first mission ran 25 Jun 2023 – 6 Jul 2024. Duration and autonomy fidelity are unmatched; terrain fidelity is not the point.",
+        "summary": "A 3D-printed 158 m² habitat by ICON to a Bjarke Ingels Group design, inside a hangar at Johnson Space Center with a sand yard for surface EVAs. Crews serve a full 378-day Mars year under 22-minute one-way delay. The first mission ran June 2023 to July 2024.",
         "scores": {
           "isolation": 5,
           "environment": 2,
@@ -237,7 +237,7 @@
         "crew": "4–6",
         "duration": "1–2 weeks now; historically 4, 8 and 12 months",
         "url": "https://www.hi-seas.org/",
-        "summary": "A solar-powered 11 m geodesic dome at ~2,500 m on the barren Mauna Loa lava fields, one of the very few sites combining genuine Moon/Mars terrain with genuine long-duration isolation. The NASA-funded era produced four-, eight- and twelve-month sealed missions under a strict 20-minute one-way comms delay and full EVA suit protocol — among the longest terrestrial Mars simulations ever run outside a chamber. Now operated by IMBA for shorter analog and lunar-technology missions.",
+        "summary": "A solar-powered 11 m dome at 2,500 m on the bare Mauna Loa lava fields. One of very few sites with both real Moon and Mars terrain and real long-duration isolation. The NASA era ran sealed four, eight and twelve month missions under a 20-minute delay. IMBA now runs shorter missions.",
         "scores": {
           "isolation": 5,
           "environment": 5,
@@ -279,7 +279,7 @@
         "crew": "4–6 aquanauts",
         "duration": "7–21 days",
         "url": "https://www.nasa.gov/mission/neemo/",
-        "summary": "The world's only undersea research station, 19 m down on Conch Reef 9 km off Key Largo, used by NASA since 2001 to fly astronauts, engineers and scientists as aquanauts. Saturation diving makes the analogy physical rather than notional: after 24 hours the crew is saturated and cannot surface without decompression, so the habitat is as unforgiving as a spacecraft. Extravehicular excursions in weighted rigs give the best partial-gravity EVA training available on Earth.",
+        "summary": "The only undersea research station in the world, 19 m down on Conch Reef off Key Largo. NASA has flown astronauts and scientists here as aquanauts since 2001. Saturation makes the analogy physical: after 24 hours the crew cannot surface without decompression, so the habitat is as unforgiving as a spacecraft.",
         "scores": {
           "isolation": 5,
           "environment": 3,
@@ -321,7 +321,7 @@
         "crew": "4–6",
         "duration": "3 days – 2 weeks",
         "url": "https://samb2.space/",
-        "summary": "A hermetically sealed, pressurised habitat built around Biosphere 2's original 1987 Test Module, with a pressure-regulation \"lung\", a four-chamber CO₂ scrubber, hydroponics, crew quarters, an airlock and a 280 m² geologically accurate indoor Mars yard. SAM is the strongest resource-closure analog operating today — air and water are actually metered and recycled, not rationed by agreement — and it hosted a habitat in the 2025 World's Biggest Analog.",
+        "summary": "A sealed, pressurized habitat built around the original 1987 Biosphere 2 Test Module, with a pressure lung, a four-chamber CO₂ scrubber, hydroponics, an airlock and a 280 m² indoor Mars yard. SAM meters and recycles air and water instead of rationing them, so it leads every operating analog on resource closure.",
         "scores": {
           "isolation": 5,
           "environment": 3,
@@ -363,7 +363,7 @@
         "crew": "8 / 7",
         "duration": "2 years (1991–93), 6 months (1994)",
         "url": "https://biosphere2.org/",
-        "summary": "The 1.27-hectare sealed glass ecosystem near Oracle, Arizona, whose two crewed closures remain the most ambitious materially-closed life-support experiments ever attempted with people inside. Biosphere 2 established most of what the field knows about oxygen decline, food shortfall, crew fracture and the psychology of a genuinely closed system — and is the reason resource closure is scored separately in almost every modern analog rubric.",
+        "summary": "The 1.27-hectare sealed glass ecosystem near Oracle, Arizona. Its two crewed closures remain the most ambitious closed life-support experiments ever run with people inside. Biosphere 2 produced most of what the field knows about oxygen decline, food shortfall and crew fracture in a closed system.",
         "scores": {
           "isolation": 5,
           "environment": 2,
@@ -405,7 +405,7 @@
         "crew": "varies (2 in rover cabin)",
         "duration": "1–14 days",
         "url": "https://www.nasa.gov/analog-missions/",
-        "summary": "Desert Research and Technology Studies: NASA's long-running Arizona field campaign on the Black Point Lava Flow and around the San Francisco volcanic field, where pressurised rover prototypes, suit ports, robotic assistants and traverse planning are exercised on basaltic terrain. The 14-day 2010 dual-rover traverse with a habitat demonstration unit is the reference example of a mobile surface-exploration analog.",
+        "summary": "NASA's long-running Arizona field campaign on the Black Point Lava Flow and the San Francisco volcanic field. Teams exercise pressurized rover prototypes, suit ports, robotic assistants and traverse planning on basalt. The 14-day 2010 dual-rover traverse is the reference mobile surface analog.",
         "scores": {
           "isolation": 3,
           "environment": 5,
@@ -447,7 +447,7 @@
         "crew": "training groups",
         "duration": "days",
         "url": "https://www.usgs.gov/centers/astrogeo-sc",
-        "summary": "Where Apollo astronauts learned to read an impact structure. The Barringer Crater and the neighbouring cinder fields north of Flagstaff — including the deliberately cratered \"Cinder Lake\" lunar training field blasted to match a Ranger image of the Moon — remain the archetype of geological field training for surface crews, and are still used for suited-traverse and sampling practice.",
+        "summary": "Where Apollo astronauts learned to read an impact structure. The Barringer Crater and the nearby cinder fields north of Flagstaff include Cinder Lake, a training field blasted to match a Ranger image of the Moon. Crews still use the area for suited traverse and sampling practice.",
         "scores": {
           "isolation": 1,
           "environment": 5,
@@ -489,7 +489,7 @@
         "crew": "test teams",
         "duration": "hours – days",
         "url": "https://www.nasa.gov/reference/jsc-analogs-mockups/",
-        "summary": "JSC's outdoor planetary surface testbed — graded lunar and Martian terrain, craters, slopes and boulder fields used for rover mobility, suited mobility, sample handling and robotics development, alongside the indoor Space Vehicle Mockup Facility and the Active Response Gravity Offload System. High engineering value, no habitation or isolation component.",
+        "summary": "The outdoor planetary surface testbed at Johnson Space Center: graded lunar and Martian terrain, craters, slopes and boulder fields for rover mobility, suited mobility, sample handling and robotics. High engineering value, no habitation or isolation.",
         "scores": {
           "isolation": 0,
           "environment": 4,
@@ -531,7 +531,7 @@
         "crew": "2 suited + dive team",
         "duration": "6-hour runs",
         "url": "https://www.nasa.gov/johnson/neutral-buoyancy-laboratory/",
-        "summary": "A 23-million-litre pool holding full-scale ISS and exploration mockups, where astronauts fly pressurised EMU suits at neutral buoyancy for six-hour training runs. Not a mission analog — no isolation, no duration — but the highest-fidelity EVA workload and suit-ergonomics environment that exists outside orbit, and the benchmark against which every analog \"suit\" is honestly measured.",
+        "summary": "A 23-million-liter pool holding full-scale ISS and exploration mockups, where astronauts fly pressurized EMU suits at neutral buoyancy for six-hour runs. Not a mission analog, but the best EVA workload environment outside orbit, and the benchmark for every analog suit.",
         "scores": {
           "isolation": 1,
           "environment": 1,
@@ -573,7 +573,7 @@
         "crew": "submersible pilots + science backroom",
         "duration": "1–2 week campaigns",
         "url": "https://www.nasa.gov/analog-missions/",
-        "summary": "A science-driven analog in British Columbia using DeepWorker submersibles to survey freshwater microbialites while deliberately exercising the exploration problem: a single operator with limited bandwidth, a remote science backroom, and traverse decisions made on incomplete data. PLRP is the clearest demonstration that the hard part of surface exploration is the science-operations loop, not the vehicle.",
+        "summary": "A science-driven analog in British Columbia using DeepWorker submersibles to survey freshwater microbialites. It exercises the real exploration problem: one operator, limited bandwidth, a remote science backroom, and traverse calls made on incomplete data.",
         "scores": {
           "isolation": 2,
           "environment": 3,
@@ -615,7 +615,7 @@
         "crew": "6–12",
         "duration": "12-day programmes",
         "url": "https://www.mmaars.com/",
-        "summary": "A commercial analog astronautics academy running 12-day immersive missions from a Martian-Lunar settlement in the Mojave Desert near Mojave Air & Space Port, with a multi-level curriculum, austere deployments and medical/EVA training. Strong on training throughput and human-performance skills; lighter on sealed habitation and closure.",
+        "summary": "A commercial analog academy running 12-day missions from a Martian-Lunar settlement in the Mojave Desert near Mojave Air and Space Port. It teaches a multi-level curriculum with austere deployments, medical training and EVA skills. Training throughput is its strength, not sealed habitation.",
         "scores": {
           "isolation": 3,
           "environment": 4,
@@ -657,7 +657,7 @@
         "crew": "6–10",
         "duration": "3–12 days",
         "url": "https://marsacademyusa.com/",
-        "summary": "A mobile, modular integrated basecamp training system deployed in Soledad Canyon, California and at austere sites worldwide (Himalaya, Kilimanjaro, Arctic) under the NEAMAE austere-missions banner. Built around simulation-based learning and space-medicine training for next-generation analog astronauts rather than long-duration confinement research.",
+        "summary": "A mobile, modular basecamp training system deployed in Soledad Canyon, California and at austere sites worldwide, including the Himalaya and Kilimanjaro. It uses simulation-based learning and space-medicine training rather than long-duration confinement research.",
         "scores": {
           "isolation": 3,
           "environment": 3,
@@ -699,7 +699,7 @@
         "crew": "test teams",
         "duration": "days – weeks",
         "url": "https://pacificspacecenter.com/",
-        "summary": "Hawaiʻi County's planetary analog programme on the Mauna Kea and Mauna Loa basalt fields, used for in-situ resource utilisation, regolith construction, sintered basalt landing pads and rover field trials — the terrestrial site whose tephra most closely matches lunar regolith chemistry, and the source of several widely used regolith simulants.",
+        "summary": "The Hawaiʻi County planetary analog program on the Mauna Kea and Mauna Loa basalt fields. Teams work on in-situ resource use, regolith construction, sintered basalt landing pads and rover trials. Its tephra matches lunar regolith chemistry closely and supplies several widely used simulants.",
         "scores": {
           "isolation": 2,
           "environment": 5,
@@ -741,7 +741,7 @@
         "crew": "2–6",
         "duration": "1–100 days",
         "url": "https://jul.com/",
-        "summary": "A small habitat in Emerald Lagoon, Key Largo, entered only by diving, and the site of Joseph Dituri's 100-day 2023 stay — the longest continuous human habitation underwater. Regularly used for isolation, hyperbaric physiology and confined-team studies with direct spaceflight read-across, and one of the very few places a civilian can experience an environment they physically cannot walk out of.",
+        "summary": "A small habitat in Emerald Lagoon, Key Largo, that divers can only enter underwater. Joseph Dituri stayed 100 days here in 2023, the longest continuous human habitation underwater. It hosts isolation, hyperbaric physiology and confined-team studies.",
         "scores": {
           "isolation": 5,
           "environment": 2,
@@ -783,7 +783,7 @@
         "crew": "3",
         "duration": "hours – days",
         "url": "https://mrdf.org/",
-        "summary": "The longest continuously operating underwater habitat in the world, at 8 m in Key Largo's Emerald Lagoon. Used for education, saturation-physiology familiarisation and short confined-environment studies; a common stepping stone for aquanaut-track analog crews before Aquarius-class deployments.",
+        "summary": "The longest continuously operating underwater habitat in the world, at 8 m in Emerald Lagoon, Key Largo. It supports education, saturation familiarisation and short confined-environment studies, and often prepares aquanaut crews before Aquarius-class work.",
         "scores": {
           "isolation": 4,
           "environment": 2,
@@ -825,7 +825,7 @@
         "crew": "4–8",
         "duration": "1–15 days",
         "url": "https://www.habitatmarte.com/",
-        "summary": "The Southern Hemisphere's most prolific analog station, in the semi-arid caatinga at Caiçara do Rio do Vento about 100 km from Natal. It has run well over a hundred short missions with a strong emphasis on sustainability, hydroponics and aquaponics, food systems and education — and is the only analog station in the world with a swimming pool used for underwater EVA simulation. Mission volume and accessibility are its defining strengths.",
+        "summary": "The most prolific analog station in the Southern Hemisphere, in the semi-arid caatinga at Caiçara do Rio do Vento, 100 km from Natal. It has run over a hundred short missions on sustainability, hydroponics, aquaponics, food systems and education. Its swimming pool doubles as an underwater EVA simulator.",
         "scores": {
           "isolation": 3,
           "environment": 3,
@@ -867,7 +867,7 @@
         "crew": "field teams",
         "duration": "2–4 week campaigns",
         "url": "https://www.nasa.gov/ames/",
-        "summary": "The driest and oldest desert on Earth, whose hyperarid core at Yungay combines near-zero water activity, extreme UV, and saline oxidising soils with nitrate and perchlorate chemistry closely mirroring Martian regolith. The Atacama Rover Astrobiology Drilling Studies campaigns exercised a full rover-mounted drill and life-detection payload chain here — the reference site for validating Mars life-detection instruments.",
+        "summary": "The driest and oldest desert on Earth. Its hyperarid core at Yungay combines near-zero water activity, extreme UV, and saline oxidising soils whose nitrate and perchlorate chemistry mirrors Martian regolith. ARADS campaigns flew a full rover drill and life-detection chain here.",
         "scores": {
           "isolation": 3,
           "environment": 5,
@@ -909,7 +909,7 @@
         "crew": "6",
         "duration": "1–4 weeks",
         "url": "https://lunares.space/",
-        "summary": "Built inside a hangar on a former Polish Air Force base at Piła, LunAres is windowless by design — crews lose the day/night cycle entirely — and its airlock opens onto an enclosed artificial crater floored with basalt for EVA and robotics work. More than 40 missions and 230 analog astronauts have passed through, making it Europe's busiest isolation habitat, and it flew the \"Nivalis\" crew in the 2025 World's Biggest Analog.",
+        "summary": "Built inside a hangar on a former air force base at Piła. LunAres has no windows, so crews lose the day and night cycle, and its airlock opens onto an enclosed basalt crater for EVA and robotics. Over 40 missions and 230 analog astronauts make it the busiest isolation habitat in Europe.",
         "scores": {
           "isolation": 5,
           "environment": 2,
@@ -951,7 +951,7 @@
         "crew": "2–6",
         "duration": "3–14 days",
         "url": "https://www.astronaut.center/",
-        "summary": "A research-first analog centre at Rzepiennik in southern Poland, originally a 57 m² sensor-instrumented smart habitat completely sealed from daylight, expanded in 2023 with the purpose-built Habitat 2.0. AATC hosts the EMMPOL series with EuroMoonMars and has produced an unusually high ratio of peer-reviewed space-biology and space-medicine output per mission — including published stress-biomarker studies from EMMPOL 6.",
+        "summary": "A research-first analog centre at Rzepiennik in southern Poland. It began as a 57 m² sensor-instrumented habitat sealed from daylight and added the purpose-built Habitat 2.0 in 2023. AATC hosts the EMMPOL series and publishes an unusually high rate of space-biology and space-medicine papers per mission.",
         "scores": {
           "isolation": 5,
           "environment": 1,
@@ -993,7 +993,7 @@
         "crew": "3–6",
         "duration": "3–14 days",
         "url": "https://astrolandagency.com/",
-        "summary": "The world's only permanent subsurface analog station, installed inside a 1.5 km cave near Arredondo, Cantabria — constant darkness, ~11 °C, high humidity and no natural light cycle, which is precisely the environment a lunar lava-tube base would present. Crews are supported from a five-module Space Center at the Cantabria Science and Technology Park, and the site has produced published human-performance research on cave-based ICE conditions.",
+        "summary": "The only permanent subsurface analog station in the world, inside a 1.5 km cave near Arredondo, Cantabria. Constant darkness, 11 °C and high humidity match what a lunar lava-tube base would present. A five-module Space Center at the Cantabria Science and Technology Park supports each crew.",
         "scores": {
           "isolation": 5,
           "environment": 4,
@@ -1035,7 +1035,7 @@
         "crew": "6 astronauts",
         "duration": "~2 weeks (6 days underground)",
         "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Caves",
-        "summary": "Cooperative Adventure for Valuing and Exercising human behaviour and performance Skills — ESA's underground behavioural course, run in the Sa Grutta system of the Sardinian Supramonte. Career astronauts from all ISS partner agencies spend days underground with no daylight, real physical danger, genuine communication constraints and a scientific traverse to complete. Widely regarded as the highest-fidelity behavioural analog in the ESA portfolio.",
+        "summary": "The ESA underground behavioural course, run in the Sa Grutta system of the Sardinian Supramonte. Astronauts from every ISS partner agency spend days underground with no daylight, real physical danger, real comms limits and a science traverse to finish. Many rate it the highest-fidelity behavioural analog ESA runs.",
         "scores": {
           "isolation": 5,
           "environment": 4,
@@ -1077,7 +1077,7 @@
         "crew": "3–6 astronauts + instructors",
         "duration": "2–3 week courses",
         "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Pangaea",
-        "summary": "ESA's planetary geology field course, taught across the Timanfaya lava fields and Lanzarote's volcanic tubes — terrain used as a Moon and Mars reference for decades. Astronauts learn to identify, sample and prioritise rocks under exploration constraints, with the PANGAEA-X extension opening the site to external teams testing rovers, drones, geochemical instruments and EVA support tools.",
+        "summary": "The ESA planetary geology field course, taught across the Timanfaya lava fields and the volcanic tubes of Lanzarote. Astronauts learn to identify, sample and prioritise rocks under exploration constraints. PANGAEA-X opens the site to teams testing rovers, drones, instruments and EVA tools.",
         "scores": {
           "isolation": 2,
           "environment": 5,
@@ -1119,7 +1119,7 @@
         "crew": "test crews",
         "duration": "hours – weeks",
         "url": "https://www.esa.int/About_Us/EAC",
-        "summary": "A 1,000 m² indoor lunar surface at the Cologne campus, filled with EAC-1 mare regolith simulant and a separate highland dust chamber, with variable solar illumination, a partial-gravity offloading rig and a habitat demonstrator. Co-located with DLR's :envihab medical research facility — which runs its own bed-rest and hypoxia isolation studies — and the European Neutral Buoyancy Facility. Europe's densest concentration of analog infrastructure.",
+        "summary": "A 1,000 m² indoor lunar surface at the Cologne campus, filled with EAC-1 mare simulant, with a highland dust chamber, variable sun angle, a partial-gravity rig and a habitat demonstrator. It sits beside the DLR :envihab medical facility and the European Neutral Buoyancy Facility.",
         "scores": {
           "isolation": 2,
           "environment": 4,
@@ -1161,7 +1161,7 @@
         "crew": "12–16 winter-over",
         "duration": "9 months winter-over",
         "url": "https://blogs.esa.int/concordia/",
-        "summary": "ESA's flagship long-duration analog, 3,233 m up on the Antarctic plateau: hypoxia equivalent to ~3,800 m, temperatures to −80 °C, four months of unbroken darkness, and — decisively — complete physical isolation for nine months, during which no aircraft can reach the station. An ESA-sponsored research MD winters over each year running immunology, sleep, cognition and psychosocial protocols. Nothing else on Earth reproduces the \"cannot leave\" condition so completely.",
+        "summary": "The ESA flagship long-duration analog, 3,233 m up on the Antarctic plateau. Hypoxia near 3,800 m, temperatures to −80 °C, four months of unbroken darkness, and nine months when no aircraft can reach the station. An ESA research doctor winters over each year running immunology, sleep and cognition protocols.",
         "scores": {
           "isolation": 5,
           "environment": 3,
@@ -1203,7 +1203,7 @@
         "crew": "3–10",
         "duration": "17 days – 520 days",
         "url": "https://www.nasa.gov/about-nek-sirius/",
-        "summary": "The Moscow isolation complex that hosted Mars-500 — 520 days of unbroken confinement in 2010–11, still the longest isolation experiment ever conducted — and now the international SIRIUS series of 17-, 120-, 240- and 366-day lunar-mission simulations run jointly with NASA. Multi-module, hermetically closed, with imposed comms delay, simulated lunar landing and surface EVA phases, and the deepest longitudinal behavioural dataset in the field.",
+        "summary": "The Moscow isolation complex that hosted Mars-500, 520 unbroken days in 2010 and 2011 and still the longest isolation experiment ever run. It now hosts the SIRIUS series of 17, 120, 240 and 366-day lunar simulations with NASA, and holds the deepest longitudinal behavioural dataset in the field.",
         "scores": {
           "isolation": 5,
           "environment": 1,
@@ -1245,7 +1245,7 @@
         "crew": "3",
         "duration": "days – weeks",
         "url": "https://hydronaut.eu/en",
-        "summary": "A 35-tonne, 6 m habitat originally sunk in a flooded quarry at Jesenný and since redeployed with a mission control centre and EVA tent as the \"Little Moon City Prague\" complex at CTU's Dejvice campus. Aquanauts operate H03 as though it were a lunar lander, giving the isolation and hazard profile of an undersea station with the operational script of a surface mission. Flew a habitat in the 2025 World's Biggest Analog.",
+        "summary": "A 35-tonne, 6 m habitat first sunk in a flooded quarry at Jesenný, later redeployed with a mission control centre and EVA tent as the Little Moon City complex at the CTU campus in Prague. Aquanauts operate it as though it were a lunar lander.",
         "scores": {
           "isolation": 5,
           "environment": 2,
@@ -1287,7 +1287,7 @@
         "crew": "6",
         "duration": "1–2 weeks",
         "url": "https://asclepios.ch/",
-        "summary": "A student-run analog programme of unusual rigour, staged inside the Sasso San Gottardo fortress deep in the Swiss Alps — a genuine subterranean facility with no daylight and a full mission control at EPFL. Asclepios has built its own analog suits, life-support subsystems and EVA hardware, and trains an \"analog astronaut\" corps drawn from universities across Europe.",
+        "summary": "A student-run program of unusual rigour, staged inside the Sasso San Gottardo fortress deep in the Swiss Alps, with no daylight and a mission control at EPFL. The team builds its own analog suits, life-support subsystems and EVA hardware, and trains a corps drawn from universities across Europe.",
         "scores": {
           "isolation": 4,
           "environment": 3,
@@ -1329,7 +1329,7 @@
         "crew": "3 per mission",
         "duration": "3 days (8-hour construction EVA)",
         "url": "https://euromoonmars.space/Chillice/main/",
-        "summary": "Construction of a Habitat Inside a Lunar-analogue Lava-tube: crews deploy and inflate the ECHO habitat inside the Stefánshellir tube in Iceland's Hallmundarhraun lava field during a single eight-hour EVA, then live inside it. It is the only recurring mission in the world that tests the actual first-hours problem of lunar lava-tube settlement — arrive, build shelter, survive — and it does so in a real basaltic tube with 16 nations contributing science.",
+        "summary": "Crews deploy and inflate the ECHO habitat inside the Stefánshellir lava tube in the Hallmundarhraun field during a single eight-hour EVA, then live in it. It is the only recurring mission that tests the first hours of lunar lava-tube settlement: arrive, build shelter, survive. Sixteen nations contribute science.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -1371,7 +1371,7 @@
         "crew": "4–6",
         "duration": "1–2 weeks",
         "url": "https://www.olagoalqueva.com/en/worlds-biggest-analog",
-        "summary": "Portugal's first analog habitat, at the Lake Alqueva Astronomical Observatory near Monsaraz in the Alentejo — described by its operators as Europe's only permanent open-air simulation station combining habitation with mission-support infrastructure for planetary surface field campaigns. Hosted the Monsaraz Mars Analog Mission during the 2025 World's Biggest Analog, with INESC TEC leading the science programme.",
+        "summary": "The first analog habitat in Portugal, at the Lake Alqueva Astronomical Observatory near Monsaraz. Its operators call it the only permanent open-air simulation station in Europe that combines habitation with mission support. It hosted the Monsaraz Mars Analog Mission in 2025, with INESC TEC leading the science.",
         "scores": {
           "isolation": 3,
           "environment": 3,
@@ -1413,7 +1413,7 @@
         "crew": "6 (design)",
         "duration": "—",
         "url": "https://www.marssociety.org/",
-        "summary": "The European member of the Mars Society's four-station Mars Analog Research Station programme, intended for a site by the Krafla rift volcano northeast of Mývatn. The habitat shell was fabricated but never successfully deployed, and the project has not progressed past planning — a useful reminder of how many announced analog stations never open an airlock.",
+        "summary": "The European member of the four-station Mars Analog Research Station program, planned for a site by the Krafla rift volcano northeast of Mývatn. The shell was fabricated but never deployed, and the project stalled. A reminder of how many announced stations never open an airlock.",
         "scores": {
           "isolation": 0,
           "environment": 0,
@@ -1455,7 +1455,7 @@
         "crew": "2–4",
         "duration": "days",
         "url": "https://euromoonmars.space/",
-        "summary": "ExoSpace-Hab Xpress — a portable, rapidly deployable lunar base simulator developed in the EuroMoonMars/ILEWG orbit around ESA's ESTEC in Noordwijk, used for research, education, short analog missions and outreach, and among the Dutch contributions to the 2025 World's Biggest Analog. Represents the \"analog in a flight case\" model that lets institutions without a permanent site run credible short missions.",
+        "summary": "ExoSpace-Hab Xpress, a portable lunar base simulator built in the EuroMoonMars and ILEWG orbit around ESTEC in Noordwijk. It supports research, education, short missions and outreach. It shows the analog-in-a-flight-case model that lets institutions without a site run credible short missions.",
         "scores": {
           "isolation": 3,
           "environment": 1,
@@ -1497,7 +1497,7 @@
         "crew": "2–4",
         "duration": "days",
         "url": "https://www.zarm.uni-bremen.de/",
-        "summary": "A functional, modular base demonstrator at the University of Bremen's ZARM institute — pressure-tight interconnecting modules with working laboratory, workshop and greenhouse fit-out, developed to answer how a real Moon or Mars base should be laid out and operated rather than how it should look. Used for short crewed usability studies and subsystem integration.",
+        "summary": "A functional, modular base demonstrator at the ZARM institute in Bremen. Pressure-tight modules carry working laboratory, workshop and greenhouse fit-out. It answers how a Moon or Mars base should be laid out and operated, not how it should look, and hosts short usability studies.",
         "scores": {
           "isolation": 3,
           "environment": 1,
@@ -1539,7 +1539,7 @@
         "crew": "2",
         "duration": "up to 2 weeks",
         "url": "https://cordis.europa.eu/project/id/312747",
-        "summary": "A robotic, self-unfolding two-person habitat built under an EU FP7 grant and field-deployed at Rio Tinto, Spain. SHEE fits standard commercial transport, drives to a site, deploys itself with no human intervention and repacks afterwards — the strongest European demonstration of the deployable-habitat concept that lunar surface architectures now assume.",
+        "summary": "A robotic, self-unfolding two-person habitat built under an EU FP7 grant and deployed in the field at Rio Tinto, Spain. SHEE fits standard transport, drives to a site, unfolds with no human help and repacks afterwards. The strongest European demonstration of the deployable habitat that lunar architectures now assume.",
         "scores": {
           "isolation": 3,
           "environment": 4,
@@ -1581,7 +1581,7 @@
         "crew": "field teams",
         "duration": "1–3 week campaigns",
         "url": "https://cab.inta-csic.es/",
-        "summary": "The acidic, iron- and sulphate-rich Tinto river basin in Andalusia — the terrestrial chemistry closest to the jarosite-bearing sediments Opportunity found at Meridiani Planum. Site of NASA's MARTE subsurface drilling project, the SHEE habitat deployment, and the Austrian Space Forum's 2011 Mars simulation. A geochemical rather than a habitation analog, and an exceptionally good one.",
+        "summary": "The acidic, iron-rich and sulphate-rich Tinto river basin in Andalusia, the closest terrestrial chemistry to the jarosite sediments Opportunity found at Meridiani Planum. It hosted the NASA MARTE drilling project, the SHEE deployment and the 2011 Austrian Space Forum simulation.",
         "scores": {
           "isolation": 2,
           "environment": 5,
@@ -1623,7 +1623,7 @@
         "crew": "2 suited + ~20 support",
         "duration": "12 days",
         "url": "https://oewf.org/en/amadee-program/",
-        "summary": "The Austrian Space Forum's glacier simulation in the Tyrolean Alps, testing the Aouda spacesuit simulators, rovers and ice-drilling operations on a debris-covered glacier as an analog for Martian mid-latitude ice. One of the clearest demonstrations that \"analog site\" and \"analog mission\" can be separated: OeWF flies its mission control from Innsbruck wherever the field site happens to be.",
+        "summary": "The Austrian Space Forum glacier simulation in the Tyrolean Alps. Teams tested the Aouda suit simulators, rovers and ice drilling on a debris-covered glacier as an analog for Martian mid-latitude ice. It shows that site and mission are separable: mission control stayed in Innsbruck.",
         "scores": {
           "isolation": 3,
           "environment": 4,
@@ -1665,7 +1665,7 @@
         "crew": "30–60 flight controllers",
         "duration": "campaign-length",
         "url": "https://oewf.org/en/",
-        "summary": "The Austrian Space Forum's Mission Support Center in Innsbruck — and the MICO-VIE coordination centre in Vienna that ran the 2025 World's Biggest Analog across 16 habitats on five continents. Not a habitat, but arguably the most important single node in the analog world: it supplies the flight-control discipline, 10-minute signal delay, remote science support and meteorological products that turn field camps into missions.",
+        "summary": "The Austrian Space Forum Mission Support Center in Innsbruck, and the MICO-VIE centre in Vienna that ran the 2025 World's Biggest Analog across 16 habitats on five continents. Not a habitat, but the node that supplies the flight-control discipline, signal delay and remote science that turn camps into missions.",
         "scores": {
           "isolation": 0,
           "environment": 0,
@@ -1707,7 +1707,7 @@
         "crew": "4–6",
         "duration": "days",
         "url": "https://www.marssociety.it/",
-        "summary": "The Italian Mars Society's European Mars Analog Station programme and its virtual-reality precursor V-ERAS, which combines omnidirectional treadmills, motion capture and head-mounted displays with hypogravity simulation to prototype station layouts and EVA procedures before any steel is cut. A distinct and underrated branch of the field: analog missions in which the environment itself is synthetic.",
+        "summary": "The Italian Mars Society European Mars Analog Station program and its virtual precursor V-ERAS. It combines omnidirectional treadmills, motion capture, head-mounted displays and hypogravity simulation to prototype layouts and EVA procedures before anyone cuts steel. Here the environment itself is synthetic.",
         "scores": {
           "isolation": 2,
           "environment": 1,
@@ -1749,7 +1749,7 @@
         "crew": "robotic teams + operators",
         "duration": "4–6 week campaigns",
         "url": "https://www.dlr.de/",
-        "summary": "The 2,600 m Piano del Lago slopes of Etna, whose basaltic ash and lapilli give one of the best lunar surface textures in Europe. The 2022 ARCHES campaign flew a heterogeneous robotic team — rover, lander, drone and instrument packages — under a lunar-orbit relay concept with human operators supervising from a distance, the model for future crewed-robotic surface work.",
+        "summary": "The 2,600 m Piano del Lago slopes of Etna, whose basaltic ash and lapilli give one of the best lunar surface textures in Europe. The 2022 ARCHES campaign flew a mixed robotic team of rover, lander, drone and instruments under a lunar relay concept, with human operators supervising from a distance.",
         "scores": {
           "isolation": 2,
           "environment": 5,
@@ -1791,7 +1791,7 @@
         "crew": "2",
         "duration": "61 days",
         "url": "https://saga.dk/projects/lunark",
-        "summary": "Two Danish architects folded an origami-inspired habitat that expands 750 % on deployment, shipped it to the high Arctic near Moriusaq, and lived in it for 61 days through hurricane-force winds and −30 °C in total isolation. The first crewed Arctic Moon analog of its kind, it produced peer-reviewed findings on circadian lighting and on structured wellbeing sessions as a countermeasure in extreme isolation.",
+        "summary": "Two Danish architects folded an origami habitat that expands 750 % on deployment, shipped it to the high Arctic near Moriusaq, and lived in it for 61 days through hurricane-force winds and −30 °C. It produced peer-reviewed findings on circadian lighting and on wellbeing sessions as a countermeasure.",
         "scores": {
           "isolation": 5,
           "environment": 4,
@@ -1833,7 +1833,7 @@
         "crew": "field teams",
         "duration": "2–3 week expeditions",
         "url": "https://www.nasa.gov/",
-        "summary": "Annual ship-based expeditions to Svalbard's Bockfjorden, where the Sverrefjell volcano's carbonate globules in basalt are among the closest terrestrial matches to the ALH84001 Mars meteorite. Flight instruments including CheMin and SAM — later carried by Curiosity — were exercised here in blind, end-to-end life-detection trials before launch.",
+        "summary": "Annual ship-based expeditions to Bockfjorden on Svalbard, where carbonate globules in Sverrefjell basalt closely match the ALH84001 Mars meteorite. Flight instruments including CheMin and SAM, later carried by Curiosity, ran blind end-to-end life-detection trials here before launch.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -1875,7 +1875,7 @@
         "crew": "30–150 seasonal",
         "duration": "winter-over",
         "url": "https://kingsbay.no/",
-        "summary": "The world's northernmost permanent civilian settlement, at 79° N on Spitsbergen, used for polar-night isolation, chronobiology and small-team behavioural studies with direct spaceflight read-across, as well as for Arctic field-instrument testing. A \"found\" analog rather than a built one — the category that produces most of the field's long-duration human data.",
+        "summary": "The northernmost permanent civilian settlement in the world, at 79° N on Spitsbergen. It supports polar-night isolation, chronobiology and small-team behavioural studies with direct spaceflight read-across, plus Arctic instrument testing. A found analog rather than a built one.",
         "scores": {
           "isolation": 4,
           "environment": 3,
@@ -1917,7 +1917,7 @@
         "crew": "6 per module",
         "duration": "up to 28 days saturation",
         "url": "https://www.deep.com/",
-        "summary": "A modular, recoverable and redeployable saturation habitat under construction at DEEP's campus in a flooded quarry at Tidenham in the Wye Valley, designed for six-person crews at depths to 200 m with first permanent deployment targeted mid-decade. Explicitly marketed for spaceflight-relevant simulation alongside marine science: if realised at scale it would become the highest-fidelity long-duration confinement platform outside Antarctica.",
+        "summary": "A modular, recoverable and redeployable saturation habitat under construction at a flooded quarry at Tidenham in the Wye Valley, designed for six-person crews to 200 m. Its makers market it for spaceflight simulation as well as marine science. At scale it would rival Antarctica for long-duration confinement.",
         "scores": {
           "isolation": 0,
           "environment": 0,
@@ -1959,7 +1959,7 @@
         "crew": "~13 winter (historically)",
         "duration": "9 months winter-over",
         "url": "https://www.bas.ac.uk/polar-operations/sites-and-facilities/facility/halley/",
-        "summary": "A modular station on skis on the floating Brunt Ice Shelf, used by ESA as the sea-level control for Concordia's hypoxia variable — running two of the five Concordia experiments so that altitude can be separated from isolation and darkness in the immune and psychological data. Winter-over has been suspended in recent seasons because of ice-shelf chasm risk.",
+        "summary": "A modular station on skis on the floating Brunt Ice Shelf. ESA uses it as the sea-level control for the Concordia hypoxia variable, running two of the five Concordia experiments so altitude can be separated from isolation and darkness. Winter-over has paused in recent seasons over ice-shelf chasm risk.",
         "scores": {
           "isolation": 5,
           "environment": 3,
@@ -2001,7 +2001,7 @@
         "crew": "9 winter-over",
         "duration": "9 months winter-over",
         "url": "https://www.awi.de/",
-        "summary": "The coastal Antarctic counterpart in the ESA/NASA winter-over programme, on the Ekström Ice Shelf, contributing immunology and latent-herpesvirus-reactivation data alongside Concordia. It also hosts EDEN ISS — the DLR greenhouse that has grown fresh crops through multiple Antarctic winters as a bioregenerative food-production analog for Moon and Mars.",
+        "summary": "The coastal Antarctic counterpart in the ESA and NASA winter-over program, on the Ekström Ice Shelf. It contributes immunology and latent-virus-reactivation data alongside Concordia. It also hosts EDEN ISS, the DLR greenhouse that has grown fresh crops through several Antarctic winters.",
         "scores": {
           "isolation": 5,
           "environment": 3,
@@ -2043,7 +2043,7 @@
         "crew": "~13 winter-over",
         "duration": "12 months",
         "url": "https://www.aari.ru/",
-        "summary": "The coldest inhabited place on Earth, at 3,488 m on the East Antarctic plateau, where a year-long stay combines hypobaric hypoxia, hypokinesia and near-total isolation. Russian physiological programmes have explicitly framed Vostok as an analog for a future lunar base, tracking cardiorespiratory adaptation across a full annual cycle.",
+        "summary": "The coldest inhabited place on Earth, at 3,488 m on the East Antarctic plateau. A year here combines hypobaric hypoxia, hypokinesia and near-total isolation. Russian physiological programs frame Vostok as an analog for a future lunar base and track adaptation across a full annual cycle.",
         "scores": {
           "isolation": 5,
           "environment": 3,
@@ -2085,7 +2085,7 @@
         "crew": "~45 winter-over",
         "duration": "8.5 months winter-over",
         "url": "https://www.nsf.gov/geo/opp/support/southp.jsp",
-        "summary": "The canonical NASA behavioural-health analog: an 8.5-month winter-over at 2,835 m during which no aircraft can land, producing the \"winter-over syndrome\" literature — the third-quarter effect, sleep and thyroid disruption, cognitive slowing — that underpins current expectations for Mars-transit crew psychology.",
+        "summary": "The canonical NASA behavioural-health analog: 8.5 months of winter at 2,835 m when no aircraft can land. It produced the winter-over syndrome literature, including the third-quarter effect, sleep and thyroid disruption and cognitive slowing, which still sets expectations for Mars transit crews.",
         "scores": {
           "isolation": 5,
           "environment": 2,
@@ -2127,7 +2127,7 @@
         "crew": "150 winter / 1,000 summer",
         "duration": "6–12 months",
         "url": "https://www.usap.gov/",
-        "summary": "Antarctica's logistics hub and the gateway to the Dry Valleys — themselves a premier cold-desert Mars analog, with permafrost, ice-cemented ground and endolithic communities used to test life-detection approaches. As a station, McMurdo is a large-community analog: valuable for logistics, medicine and supply-chain modelling rather than small-crew confinement.",
+        "summary": "The Antarctic logistics hub and the gateway to the Dry Valleys, themselves a premier cold-desert Mars analog with permafrost, ice-cemented ground and endolithic communities. As a station McMurdo is a large-community analog, useful for logistics, medicine and supply chains rather than small-crew confinement.",
         "scores": {
           "isolation": 4,
           "environment": 4,
@@ -2169,7 +2169,7 @@
         "crew": "4–6 \"ramonauts\"",
         "duration": "4 days – 1 month",
         "url": "https://www.d-mars.org/",
-        "summary": "A habitat in the Makhtesh Ramon erosion crater in the Negev, chosen for Mars-like geomorphology, hyper-aridity and isolation. D-MARS runs its own mission seasons and hosted the Austrian Space Forum's month-long AMADEE-20 in October 2021, one of the most instrumented integrated Mars field simulations yet flown, with Aouda suits, rovers and a Vienna mission control on a 10-minute delay.",
+        "summary": "A habitat in the Makhtesh Ramon erosion crater in the Negev, chosen for Mars-like landforms, extreme aridity and isolation. D-MARS runs its own seasons and hosted the month-long AMADEE-20 in October 2021, with Aouda suits, rovers and a Vienna mission control on a 10-minute delay.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -2211,7 +2211,7 @@
         "crew": "4–6",
         "duration": "1–2 weeks",
         "url": "https://www.jsri.space/analog-missions",
-        "summary": "Psychological, Environmental and Technological Research Analog — Jordan's flagship programme in the red sandstone desert of Wadi Rum, a landscape so Mars-like it has doubled for the planet in half a dozen films. PETRA-1 in 2024 was the country's first analog mission; PETRA-2 flew in the 2025 World's Biggest Analog with the first all-Arab female analog crew, representing Jordan and Palestine.",
+        "summary": "The flagship Jordanian program in the red sandstone desert of Wadi Rum, a landscape that has doubled for Mars in several films. PETRA-1 in 2024 was the first analog mission in the country. PETRA-2 flew in the 2025 World's Biggest Analog with the first all-Arab female crew, from Jordan and Palestine.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -2253,7 +2253,7 @@
         "crew": "4–8",
         "duration": "1–2 weeks",
         "url": "https://menaorg.com/analog-mission-2025",
-        "summary": "The second Wadi Rum habitat and the first purpose-built analog station designed and operated within the Arab region, running the MENA-00-WR pilot simulation with a mixed crew of scientists, engineers, educators and analog astronauts, and a strong regional STEM-development mandate alongside the science programme.",
+        "summary": "The second Wadi Rum habitat, and the first analog station designed and operated inside the Arab region. It runs the MENA-00-WR pilot simulation with scientists, engineers, educators and analog astronauts, alongside a regional STEM mandate.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -2295,7 +2295,7 @@
         "crew": "5 analog astronauts + ~100 support",
         "duration": "4 weeks",
         "url": "https://oewf.org/en/amadee-program/",
-        "summary": "The Dhofar gravel plains near Marmul hosted AMADEE-18, a four-week integrated Mars field simulation with roughly 20 experiments, 25 contributing nations and a full Aouda-suit EVA programme under Innsbruck mission control. Oman has since developed the Space Habitat Center at Zone 88 and hosted a habitat in the 2025 World's Biggest Analog.",
+        "summary": "The Dhofar gravel plains near Marmul hosted AMADEE-18, a four-week Mars field simulation with about 20 experiments, 25 contributing nations and a full Aouda suit EVA program under Innsbruck control. Oman has since built the Space Habitat Center at Zone 88 and hosted a 2025 habitat.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -2337,7 +2337,7 @@
         "crew": "6 analog astronauts",
         "duration": "4 weeks",
         "url": "https://oewf.org/en/amadee-24/",
-        "summary": "The village of Armash in Ararat Province was selected for AMADEE-24 on geological and topographic similarity to Mars. Six analog astronauts from five countries served a month in isolation while Vienna ran flight control on a Mars-representative signal delay; Armenia hosted a habitat again in the 2025 World's Biggest Analog.",
+        "summary": "The village of Armash in Ararat Province was chosen for AMADEE-24 on geological and topographic grounds. Six analog astronauts from five countries served a month in isolation while Vienna ran flight control on a Mars-representative delay. Armenia hosted a habitat again in 2025.",
         "scores": {
           "isolation": 4,
           "environment": 4,
@@ -2379,7 +2379,7 @@
         "crew": "4–6",
         "duration": "1–2 weeks",
         "url": "https://kenyamarssociety.org/",
-        "summary": "Africa's first dedicated analog habitat programme, sited in the Chalbi Desert in northern Kenya — a genuinely hostile, remote lava-and-salt-pan landscape — with a research agenda spanning robotics, water and waste, agri-technology and habitat architecture. Mars Society Kenya qualified OASEAS as an intermediate habitat in the 2025 World's Biggest Analog, the first African node in a global analog campaign.",
+        "summary": "The first dedicated analog habitat program in Africa, in the Chalbi Desert of northern Kenya, a remote lava and salt-pan landscape. Its research covers robotics, water and waste, agri-technology and habitat architecture. It qualified as an intermediate habitat in the 2025 World's Biggest Analog.",
         "scores": {
           "isolation": 4,
           "environment": 4,
@@ -2421,7 +2421,7 @@
         "crew": "—",
         "duration": "up to 1 year (design intent)",
         "url": "https://www.mbrsc.ae/",
-        "summary": "Dubai's announced AED 500 m Martian city — 3D-printed structures, biodomes, a space robotics laboratory, analog facilities and a habitat for long-duration simulation. Still in design and relocation, so no crewed missions have flown; in the meantime the UAE Analog Programme flies Emirati crew members inside NASA's HERA, which is how the country actually accumulates analog experience today.",
+        "summary": "The announced AED 500 m Martian city in Dubai: 3D-printed structures, biodomes, a space robotics laboratory and a habitat for long-duration simulation. It remains in design and relocation, so no crew has flown. Meanwhile the UAE Analog Program flies Emirati crew inside NASA HERA.",
         "scores": {
           "isolation": 0,
           "environment": 0,
@@ -2463,7 +2463,7 @@
         "crew": "field teams",
         "duration": "1–2 week campaigns",
         "url": "https://www.europlanet-society.org/",
-        "summary": "Hyperacidic, hypersaline, iron-rich brine pools at 125 m below sea level and above 45 °C — the closest terrestrial approach to the polyextreme chemistry inferred for parts of early Mars, and a Europlanet-designated planetary field analog for habitability limits and biosignature preservation. A pure science analog: no habitation, extreme logistics.",
+        "summary": "Hyperacidic, hypersaline, iron-rich brine pools 125 m below sea level and above 45 °C. This is the closest terrestrial match to the polyextreme chemistry inferred for parts of early Mars, and a Europlanet field analog for habitability limits and biosignature preservation. Pure science, extreme logistics.",
         "scores": {
           "isolation": 3,
           "environment": 5,
@@ -2505,7 +2505,7 @@
         "crew": "4",
         "duration": "105 days, 370 days",
         "url": "https://www.buaa.edu.cn/",
-        "summary": "A 160 m² sealed bioregenerative life-support facility in Beijing — two plant cabins and a living cabin — and the third such system ever built. Its 2017–18 run kept four students inside for 370 days with humans, plants, animals and microorganisms in closed material cycles, a world record for a bioregenerative closure and the strongest resource-closure result since Biosphere 2.",
+        "summary": "A 160 m² sealed bioregenerative life-support facility in Beijing with two plant cabins and a living cabin, the third such system ever built. Its 2017 and 2018 run kept four students inside for 370 days in closed material cycles, a world record and the strongest closure result since Biosphere 2.",
         "scores": {
           "isolation": 5,
           "environment": 1,
@@ -2547,7 +2547,7 @@
         "crew": "visitor groups",
         "duration": "1–5 days",
         "url": "http://www.c-space.cn/",
-        "summary": "A 67 km² Mars-themed base in the Gobi outside Jinchang, Gansu, with a domed habitat, EVA suits, rovers and survival scenarios, developed with technical support from the China Astronaut Research and Training Center. Its own designers describe it as primarily educational and tourism-facing rather than a research analog — a good example of a site with real terrain fidelity and low mission fidelity.",
+        "summary": "A 67 km² Mars-themed base in the Gobi outside Jinchang, Gansu, with a domed habitat, EVA suits, rovers and survival scenarios, built with support from the China Astronaut Research and Training Center. Its designers call it educational and tourism-facing: real terrain fidelity, low mission fidelity.",
         "scores": {
           "isolation": 2,
           "environment": 4,
@@ -2589,7 +2589,7 @@
         "crew": "field teams",
         "duration": "campaigns",
         "url": "https://www.cas.cn/",
-        "summary": "A 2,700–3,000 m hyperarid basin on the Tibetan Plateau with yardangs, playa evaporites and wind-sculpted terrain widely cited in Chinese literature as the country's best Mars surface analog, and used for rover mobility trials, spectroscopy ground-truthing and site selection studies around Lenghu.",
+        "summary": "A hyperarid basin at 2,700 to 3,000 m on the Tibetan Plateau, with yardangs, playa evaporites and wind-carved terrain. Chinese literature cites it as the best Mars surface analog in the country, and teams use it for rover trials, spectroscopy ground-truthing and site selection near Lenghu.",
         "scores": {
           "isolation": 3,
           "environment": 5,
@@ -2631,7 +2631,7 @@
         "crew": "1–4",
         "duration": "3 weeks (first mission)",
         "url": "https://www.isro.gov.in/",
-        "summary": "India's first analog space mission, launched 1 November 2024 at Leh: a compact inflatable habitat with hydroponics, galley and sanitation, at over 3,500 m where oxygen partial pressure is roughly 40 % of sea level. The combination of high-altitude hypoxia, cold desert terrain and permafrost makes Ladakh one of the few sites offering a genuine physiological stressor alongside Mars-like ground.",
+        "summary": "The first analog space mission in India, opened on 1 November 2024 at Leh. A compact inflatable habitat carries hydroponics, a galley and sanitation, at over 3,500 m where oxygen partial pressure is about 40 % of sea level. Hypoxia, cold desert terrain and permafrost combine here as they do at few sites.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -2673,7 +2673,7 @@
         "crew": "field teams",
         "duration": "weeks",
         "url": "https://www.isro.gov.in/",
-        "summary": "High-altitude saline lake basins and permafrost terrain on the Changthang plateau above 4,500 m, studied for hypersaline brines, sulphate and carbonate mineralogy and cold-desert microbial communities as a Martian analog — the field-science counterpart to the Hab-1 habitation work further north.",
+        "summary": "High-altitude saline lake basins and permafrost on the Changthang plateau above 4,500 m. Teams study hypersaline brines, sulphate and carbonate mineralogy and cold-desert microbes as a Martian analog. This is the field-science counterpart to the Hab-1 habitation work further north.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -2715,7 +2715,7 @@
         "crew": "2",
         "duration": "up to 2 weeks closure",
         "url": "https://www.ies.or.jp/",
-        "summary": "Japan's materially-closed ecosystem at Rokkasho, Aomori: a closed plantation, animal and habitation module cycling carbon, water and nitrogen with humans and goats inside. Built for radionuclide-transfer research, it doubles as one of the very few facilities anywhere to have demonstrated near-complete material closure with a human crew.",
+        "summary": "The Japanese materially closed ecosystem at Rokkasho, Aomori: closed plantation, animal and habitation modules cycling carbon, water and nitrogen with humans and goats inside. Built for radionuclide-transfer research, it is one of very few facilities to have demonstrated near-complete closure with a crew.",
         "scores": {
           "isolation": 4,
           "environment": 1,
@@ -2757,7 +2757,7 @@
         "crew": "4–6",
         "duration": "2 weeks",
         "url": "https://www.adelaide.edu.au/",
-        "summary": "Australia's first analogue space mission, flown by the University of Adelaide with ICEE Space as part of the 2025 World's Biggest Analog — a university-based habitat running the WBA common experiment set under Vienna coordination, and the seed of a permanent Australian analog capability.",
+        "summary": "The first analogue space mission in Australia, flown by the University of Adelaide with ICEE Space in the 2025 World's Biggest Analog. A university habitat ran the common experiment set under Vienna coordination, and seeded a permanent Australian analog capability.",
         "scores": {
           "isolation": 3,
           "environment": 1,
@@ -2799,7 +2799,7 @@
         "crew": "6 (design)",
         "duration": "—",
         "url": "https://www.marssociety.org.au/project/mars-oz",
-        "summary": "A long-planned two-module horizontal-lander-style station on the Arkaroola private nature reserve in the northern Flinders Ranges — chosen after a formal site-selection study for its ancient, deeply weathered, vegetation-poor terrain. Mars Society Australia has run expedition-style campaigns in the region for two decades; the permanent station remains unbuilt.",
+        "summary": "A long-planned two-module horizontal-lander station on the Arkaroola reserve in the northern Flinders Ranges, chosen after a formal site study for its ancient, deeply weathered, vegetation-poor terrain. Mars Society Australia has run expeditions in the region for two decades. The station remains unbuilt.",
         "scores": {
           "isolation": 0,
           "environment": 0,
@@ -2841,7 +2841,7 @@
         "crew": "2–3",
         "duration": "up to 180 days",
         "url": "http://www.ibp.ru/",
-        "summary": "The Soviet closed ecological system in Krasnoyarsk — 315 m³ underground, with phytotrons growing wheat and vegetables under xenon lamps. Crews of three achieved essentially complete air and water recycling and roughly 80 % food closure across runs up to six months, decades before Biosphere 2, and it remains the benchmark for practical bioregenerative closure.",
+        "summary": "The Soviet closed ecological system in Krasnoyarsk: 315 m³ underground, with phytotrons growing wheat and vegetables under xenon lamps. Crews of three closed air and water almost completely and reached about 80 % food closure over runs up to six months, decades before Biosphere 2.",
         "scores": {
           "isolation": 5,
           "environment": 1,
@@ -2883,7 +2883,7 @@
         "crew": "2 suited + dive team",
         "duration": "4–6 hour runs",
         "url": "http://www.gctc.ru/",
-        "summary": "The 5,000 m³ neutral-buoyancy hydrolaboratory at Star City, with full-scale Russian segment mockups, where Orlan-suited cosmonauts rehearse EVAs. Together with the NBL in Houston and ESA's facility in Cologne it forms the global neutral-buoyancy triad — the highest-fidelity EVA workload analog available anywhere.",
+        "summary": "The 5,000 m³ neutral-buoyancy hydrolaboratory at Star City, with full-scale Russian segment mockups, where Orlan-suited cosmonauts rehearse EVAs. With the Houston NBL and the ESA facility in Cologne it forms the global neutral-buoyancy triad, the best EVA workload analog anywhere.",
         "scores": {
           "isolation": 1,
           "environment": 1,
@@ -2925,7 +2925,7 @@
         "crew": "2 suited + ~60 support",
         "duration": "5 days",
         "url": "https://oewf.org/en/amadee-program/",
-        "summary": "The first of the Austrian Space Forum's large integrated simulations, staged in the ice caves of the Dachstein massif — subsurface ice as an analog for Martian ground ice, with the Aouda.X suit simulator, rovers and a full Innsbruck mission control on signal delay. It established the OeWF template later exported to Morocco, Oman, Israel and Armenia.",
+        "summary": "The first of the large Austrian Space Forum simulations, staged in the ice caves of the Dachstein massif. Subsurface ice stood in for Martian ground ice, with the Aouda.X suit, rovers and a full Innsbruck mission control on delay. It set the template later used in Morocco, Oman, Israel and Armenia.",
         "scores": {
           "isolation": 3,
           "environment": 4,
@@ -2967,7 +2967,7 @@
         "crew": "3 suited + ~100 support",
         "duration": "4 weeks",
         "url": "https://oewf.org/en/amadee-program/",
-        "summary": "A four-week Mars field simulation on the Saharan hamada near Erfoud, with 19 experiments from 23 nations, suited EVAs, rover traverses and a 10-minute one-way signal delay to Innsbruck. The surrounding Ibn Battuta Centre field sites in the Moroccan desert remain a standing European reference terrain for rover and instrument trials.",
+        "summary": "A four-week Mars field simulation on the Saharan hamada near Erfoud, with 19 experiments from 23 nations, suited EVAs, rover traverses and a 10-minute one-way delay to Innsbruck. The surrounding Ibn Battuta Centre field sites remain a standing European reference terrain.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -3009,7 +3009,7 @@
         "crew": "field teams",
         "duration": "days – weeks",
         "url": "https://en.vedur.is/",
-        "summary": "The Icelandic highland where Apollo astronauts trained in 1965 and 1967, and where fresh basaltic lava, tephra, glaciofluvial outwash and hydrothermal systems continue to serve as Moon and Mars terrain for rover trials, spectral ground-truthing and geology field courses.",
+        "summary": "The Icelandic highland where Apollo astronauts trained in 1965 and 1967. Fresh basaltic lava, tephra, glaciofluvial outwash and hydrothermal systems still serve as Moon and Mars terrain for rover trials, spectral ground-truthing and geology field courses.",
         "scores": {
           "isolation": 4,
           "environment": 5,
@@ -3051,7 +3051,7 @@
         "crew": "field teams",
         "duration": "1–3 week campaigns",
         "url": "https://www.asc-csa.gc.ca/",
-        "summary": "A 28 km impact crater in remote Labrador whose anorthositic target rock makes it the closest geological match on Earth to a lunar highland impact — used for training crews to recognise impact melt, for sampling-strategy studies, and for testing how much a suited geologist can actually accomplish in a timed traverse.",
+        "summary": "A 28 km impact crater in remote Labrador whose anorthositic target rock is the closest match on Earth to a lunar highland impact. Teams train crews to recognise impact melt, study sampling strategy, and measure what a suited geologist can finish in a timed traverse.",
         "scores": {
           "isolation": 5,
           "environment": 5,
@@ -3093,7 +3093,7 @@
         "crew": "training groups",
         "duration": "days",
         "url": "https://www.asc-csa.gc.ca/",
-        "summary": "One of the largest and best-exposed impact structures on Earth, and the CSA's standing field classroom for impact geology, breccia interpretation and analog rover science operations — including CanMars-style simulated rover missions run with a blind science team working from downlinked data alone.",
+        "summary": "One of the largest and best-exposed impact structures on Earth, and the standing CSA field classroom for impact geology, breccia interpretation and rover science operations. CanMars-style simulated missions run here with a blind science team working only from downlinked data.",
         "scores": {
           "isolation": 1,
           "environment": 4,
@@ -3135,7 +3135,7 @@
         "crew": "instrument teams",
         "duration": "days",
         "url": "https://www.esa.int/",
-        "summary": "A vast, flat, seasonally dry salt lake on the Anatolian plateau used as a radiometric and spectral calibration target, and as an evaporite-mineralogy analog for Martian playa and sulphate deposits. Not a crewed analog — an instrument analog, and one of the very few sites in that category with formal international standing.",
+        "summary": "A vast, flat, seasonally dry salt lake on the Anatolian plateau, used as a radiometric and spectral calibration target and as an evaporite analog for Martian playa and sulphate deposits. Not a crewed analog but an instrument analog, and one of few with formal international standing.",
         "scores": {
           "isolation": 1,
           "environment": 4,
@@ -3177,7 +3177,7 @@
         "crew": "6–10",
         "duration": "1–2 weeks",
         "url": "https://humans-in-space.jaxa.jp/en/",
-        "summary": "The isolation chamber at Tsukuba Space Center used in JAXA astronaut selection and in behavioural research, where candidate groups live under continuous observation and are given deliberately ambiguous, cooperation-dependent tasks. A small-volume, high-observation analog focused narrowly and effectively on team behaviour under confinement.",
+        "summary": "The isolation chamber at Tsukuba Space Center, used in JAXA astronaut selection and in behavioural research. Candidate groups live under continuous observation and receive deliberately ambiguous tasks that require cooperation. Small volume, high observation, narrow and effective focus on team behaviour.",
         "scores": {
           "isolation": 5,
           "environment": 0,
@@ -3219,7 +3219,7 @@
         "crew": "5 winter / 40 summer",
         "duration": "up to 6 months",
         "url": "https://geosummit.org/",
-        "summary": "A five-person winter crew at 3,216 m on the Greenland ice sheet, isolated for months at a time — a northern-hemisphere counterpart to Antarctic winter-over analogs, and used for small-team confinement, cold-weather medicine and remote-logistics research relevant to polar lunar outposts.",
+        "summary": "A five-person winter crew at 3,216 m on the Greenland ice sheet, isolated for months. It is the northern counterpart to Antarctic winter-over analogs, and supports small-team confinement, cold-weather medicine and remote-logistics research relevant to polar lunar outposts.",
         "scores": {
           "isolation": 5,
           "environment": 3,
@@ -3261,7 +3261,7 @@
         "crew": "12",
         "duration": "up to 30 days",
         "url": "https://fabiencousteauolc.org/proteus",
-        "summary": "A proposed 370 m² two-storey habitat on stilts at ~20 m off Curaçao, conceived as an \"International Space Station of the sea\" with a video studio, laboratories and a moon pool. If built, it would be the largest saturation habitat ever operated and an obvious high-fidelity platform for long-duration confinement and EVA-analog research.",
+        "summary": "A proposed 370 m² two-storey habitat on stilts at about 20 m off Curaçao, planned with a video studio, laboratories and a moon pool. If built it would be the largest saturation habitat ever operated, and an obvious platform for long-duration confinement and EVA-analog research.",
         "scores": {
           "isolation": 0,
           "environment": 0,
@@ -3303,7 +3303,7 @@
         "crew": "field teams",
         "duration": "days – weeks",
         "url": "https://www.ucsm.edu.pe/",
-        "summary": "A hyperarid Peruvian desert plain with vanishingly low organic content and oxidising soils, sampled repeatedly as a Mars soil analog after the Viking labelled-release controversy, and used for testing the detection limits of organic-analysis instruments in soils near the edge of habitability.",
+        "summary": "A hyperarid Peruvian desert plain with almost no organic content and oxidising soils. Teams sampled it repeatedly as a Mars soil analog after the Viking labelled-release controversy, and use it to test the detection limits of organic-analysis instruments near the edge of habitability.",
         "scores": {
           "isolation": 3,
           "environment": 5,

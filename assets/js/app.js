@@ -1,5 +1,8 @@
 /* ============================================================
    THE ANALOG ATLAS — application
+   One script across seven pages. Every renderer is null-safe and
+   simply does nothing when its mount point is absent, so each page
+   loads only the behaviour it actually has markup for.
    ============================================================ */
 (function () {
 'use strict';
@@ -26,6 +29,7 @@ function esc(s) {
 }
 function all() { return BASE.concat(localSites); }
 function afi(site) { return AFI.scoreWith(site, weights); }
+function page() { return document.body.getAttribute('data-page') || ''; }
 
 function tierColor(t) {
   return { I: '#6b7690', II: '#7fb3ff', III: '#5ce1e6', IV: '#ffc14d', V: '#ff7a3d' }[t.code] || '#6b7690';
@@ -59,62 +63,23 @@ function loadLocal() {
 }
 function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(localSites)); } catch (e) {} }
 
-/* ───────────────────────── starfield ───────────────────────── */
-
-(function starfield() {
-  var cv = $('#starfield');
-  if (!cv) return;
-  var ctx = cv.getContext('2d');
-  var stars = [], w = 0, h = 0;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function seed() {
-    w = cv.width = window.innerWidth;
-    h = cv.height = window.innerHeight;
-    var n = Math.min(340, Math.round(w * h / 5200));
-    stars = [];
-    for (var i = 0; i < n; i++) {
-      stars.push({
-        x: Math.random() * w, y: Math.random() * h,
-        r: Math.random() * 1.25 + 0.25,
-        a: Math.random() * 0.6 + 0.15,
-        s: Math.random() * 0.012 + 0.003,
-        p: Math.random() * Math.PI * 2
-      });
-    }
-  }
-  function draw(t) {
-    ctx.clearRect(0, 0, w, h);
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i];
-      var a = reduce ? s.a : s.a + Math.sin(t * s.s + s.p) * 0.28;
-      if (a < 0.04) a = 0.04;
-      ctx.beginPath();
-      ctx.fillStyle = 'rgba(220,232,255,' + a.toFixed(3) + ')';
-      ctx.arc(s.x, s.y, s.r, 0, 6.2832);
-      ctx.fill();
-    }
-    if (!reduce) requestAnimationFrame(draw);
-  }
-  seed(); requestAnimationFrame(draw);
-  var to;
-  window.addEventListener('resize', function () {
-    clearTimeout(to);
-    to = setTimeout(function () { seed(); if (reduce) draw(0); }, 200);
-  });
-})();
+function isDefaultWeighting() {
+  return AFI.CRITERIA.every(function (c) { return Math.abs(weights[c.key] - c.weight) < 0.0005; });
+}
 
 /* ───────────────────────── static content ───────────────────────── */
 
 function renderDefinition() {
-  $('#defineGrid').innerHTML = AFI.DEFINITION.map(function (d) {
+  var el = $('#defineGrid'); if (!el) return;
+  el.innerHTML = AFI.DEFINITION.map(function (d) {
     return '<article class="card"><div class="num">CONDITION ' + d.n + '</div>' +
       '<h3>' + esc(d.title) + '</h3><p>' + esc(d.body) + '</p></article>';
   }).join('');
 }
 
 function renderCriteria() {
-  $('#critGrid').innerHTML = AFI.CRITERIA.map(function (c) {
+  var el = $('#critGrid'); if (!el) return;
+  el.innerHTML = AFI.CRITERIA.map(function (c) {
     return '<article class="card crit">' +
       '<div class="crit-head"><span class="crit-code">' + c.code + '</span>' +
       '<h3 style="margin:0">' + esc(c.name) + '</h3>' +
@@ -129,8 +94,10 @@ function renderCriteria() {
 }
 
 function renderTiers() {
-  $('#tierLegend').innerHTML = AFI.TIERS.map(function (t) {
-    var next = t.min >= 85 ? '100' : (AFI.TIERS[AFI.TIERS.indexOf(t) - 1].min - 0.1).toFixed(1);
+  var el = $('#tierLegend'); if (!el) return;
+  el.innerHTML = AFI.TIERS.map(function (t) {
+    var i = AFI.TIERS.indexOf(t);
+    var next = i === 0 ? '100' : (AFI.TIERS[i - 1].min - 0.1).toFixed(1);
     return '<div class="tier-row"><div class="tier-badge ' + t.cls + '">' + t.code + '</div>' +
       '<div><b>' + esc(t.name) + '</b> <span style="font-family:var(--mono);color:var(--text-faint)">· AFI ' +
       t.min + '–' + next + '</span><br><span>' + esc(t.blurb) + '</span></div></div>';
@@ -138,19 +105,18 @@ function renderTiers() {
 }
 
 function renderWeightPanel() {
-  $('#weightPanel').innerHTML = AFI.CRITERIA.map(function (c) {
+  var el = $('#weightPanel'); if (!el) return;
+  el.innerHTML = AFI.CRITERIA.map(function (c) {
     return '<div class="weight"><label for="w_' + c.key + '">' + c.code +
       ' <i data-wval="' + c.key + '">' + Math.round(weights[c.key] * 100) + '%</i></label>' +
       '<input type="range" id="w_' + c.key + '" data-wkey="' + c.key + '" min="0" max="30" step="1" value="' +
       Math.round(weights[c.key] * 100) + '"></div>';
   }).join('');
 
-  $$('#weightPanel input[type=range]').forEach(function (el) {
-    el.addEventListener('input', function () {
-      weights[el.dataset.wkey] = Number(el.value) / 100;
-      syncWeightLabels();
-      saveWeights();
-      refresh();
+  $$('#weightPanel input[type=range]').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      weights[inp.dataset.wkey] = Number(inp.value) / 100;
+      syncWeightLabels(); saveWeights(); refresh();
     });
   });
 }
@@ -163,12 +129,30 @@ function syncWeightLabels() {
     var a = $('[data-wval="' + c.key + '"]'); if (a) a.textContent = pct + '%';
     var b = $('[data-wlabel="' + c.key + '"]'); if (b) b.textContent = pct + '%';
   });
+  renderWeightReadout();
 }
 
-function applyPreset(map_) {
-  AFI.CRITERIA.forEach(function (c) { weights[c.key] = map_[c.key]; });
-  $$('#weightPanel input[type=range]').forEach(function (el) {
-    el.value = Math.round(weights[el.dataset.wkey] * 100);
+/* Compact "your current weighting" strip, shown on map and ranking pages. */
+function renderWeightReadout() {
+  var el = $('#weightReadout'); if (!el) return;
+  var sum = 0;
+  AFI.CRITERIA.forEach(function (c) { sum += weights[c.key]; });
+  var chips = AFI.CRITERIA.map(function (c) {
+    var pct = sum ? Math.round((weights[c.key] / sum) * 100) : 0;
+    var off = Math.abs(weights[c.key] - c.weight) >= 0.0005;
+    return '<span class="wchip' + (off ? ' off' : '') + '">' + c.code + ' ' + pct + '%</span>';
+  }).join('');
+  el.innerHTML =
+    '<span class="wchip-label">' + (isDefaultWeighting() ? 'Default weighting' : 'Your weighting') + '</span>' +
+    chips +
+    '<a class="wchip-edit" href="/fidelity-index.html">' +
+    (isDefaultWeighting() ? 'Adjust →' : 'Change →') + '</a>';
+}
+
+function applyPreset(next) {
+  AFI.CRITERIA.forEach(function (c) { weights[c.key] = next[c.key]; });
+  $$('#weightPanel input[type=range]').forEach(function (inp) {
+    inp.value = Math.round(weights[inp.dataset.wkey] * 100);
   });
   syncWeightLabels(); saveWeights(); refresh();
 }
@@ -176,6 +160,7 @@ function applyPreset(map_) {
 /* ───────────────────────── filters ───────────────────────── */
 
 function filtered() {
+  if (!$('#q')) return all();
   var q = ($('#q').value || '').trim().toLowerCase();
   var region = $('#fRegion').value, env = $('#fEnv').value;
   var target = $('#fTarget').value, status = $('#fStatus').value, tier = $('#fTier').value;
@@ -195,6 +180,7 @@ function filtered() {
 }
 
 function fillSelect(sel, values, labeler) {
+  if (!sel) return;
   var cur = sel.value;
   var first = sel.options[0].outerHTML;
   sel.innerHTML = first + values.map(function (v) {
@@ -204,6 +190,7 @@ function fillSelect(sel, values, labeler) {
 }
 
 function buildFilters() {
+  if (!$('#fRegion')) return;
   var list = all();
   var uniq = function (k) {
     var out = [];
@@ -219,15 +206,17 @@ function buildFilters() {
 /* ───────────────────────── map ───────────────────────── */
 
 function initMap() {
+  var host = $('#map'); if (!host) return;
+
   if (typeof L === 'undefined') {
-    $('#map').innerHTML =
+    host.innerHTML =
       '<div style="padding:34px;color:var(--text-dim);font-size:.9rem;max-width:46ch">' +
       '<b style="color:var(--plume)">Map library unavailable.</b><br><br>Leaflet is loaded from a ' +
-      'CDN and this network blocked it. Everything else on the page still works — the list, ' +
-      'filters, fidelity ranking, detail records and data exports all run from the local ' +
-      'dataset.</div>';
+      'CDN and this network blocked it. Everything else still works — the list, filters, ' +
+      'fidelity records and data exports all run from the local dataset.</div>';
     return;
   }
+
   map = L.map('map', {
     center: [24, 12], zoom: 2, minZoom: 2, worldCopyJump: true,
     scrollWheelZoom: false, attributionControl: true
@@ -241,6 +230,13 @@ function initMap() {
   }).addTo(map);
 
   markerLayer = L.layerGroup().addTo(map);
+
+  map.on('popupopen', function (e) {
+    var a = e.popup.getElement().querySelector('[data-open]');
+    if (a) a.addEventListener('click', function (ev) {
+      ev.preventDefault(); select(a.getAttribute('data-open'), false);
+    });
+  });
 }
 
 function drawMarkers(list) {
@@ -266,25 +262,19 @@ function drawMarkers(list) {
       esc(ENV_LABEL[s.env] || s.env) + '</span><br>' +
       '<span style="font-family:ui-monospace,monospace">AFI ' + score.toFixed(1) +
       ' · Tier ' + t.code + '</span><br>' +
-      '<a href="#" data-open="' + esc(s.id) + '">Open full record →</a>'
+      '<a href="#' + esc(s.id) + '" data-open="' + esc(s.id) + '">Open full record →</a>'
     );
     m.on('click', function () { select(s.id, false); });
     markers[s.id] = m;
-  });
-
-  map.on('popupopen', function (e) {
-    var a = e.popup.getElement().querySelector('[data-open]');
-    if (a) a.addEventListener('click', function (ev) {
-      ev.preventDefault(); select(a.getAttribute('data-open'), false);
-    });
   });
 }
 
 /* ───────────────────────── list ───────────────────────── */
 
 function drawList(list) {
+  var el = $('#siteList'); if (!el) return;
   var sorted = list.slice().sort(function (a, b) { return afi(b) - afi(a); });
-  $('#siteList').innerHTML = sorted.map(function (s) {
+  el.innerHTML = sorted.map(function (s) {
     var score = afi(s), t = AFI.tier(score);
     return '<div class="site-item' + (s.id === selectedId ? ' on' : '') + '" data-id="' + esc(s.id) + '">' +
       '<b>' + esc(s.flag || '') + ' ' + esc(s.name) + '</b>' +
@@ -294,30 +284,31 @@ function drawList(list) {
       '</div>';
   }).join('') || '<div style="padding:20px;color:var(--text-faint);font-size:.85rem">No locations match those filters.</div>';
 
-  $$('#siteList .site-item').forEach(function (el) {
-    el.addEventListener('click', function () { select(el.dataset.id, true); });
+  $$('#siteList .site-item').forEach(function (row) {
+    row.addEventListener('click', function () { select(row.dataset.id, true); });
   });
-  $('#shownCount').textContent = list.length + ' of ' + all().length + ' shown';
+  var c = $('#shownCount');
+  if (c) c.textContent = list.length + ' of ' + all().length + ' shown';
 }
 
 /* ───────────────────────── ranking table ───────────────────────── */
 
 function drawTable(list) {
+  var body = $('#rankBody'); if (!body) return;
   var rows = list.slice();
   rows.sort(function (a, b) {
     var va, vb;
-    if (sortKey === 'afi') { va = afi(a); vb = afi(b); }
-    else if (sortKey === 'tier') { va = afi(a); vb = afi(b); }
-    else if (sortKey === 'rank') { va = afi(a); vb = afi(b); }
-    else if (['name', 'country', 'env'].indexOf(sortKey) >= 0) {
-      va = String(a[sortKey === 'env' ? 'env' : sortKey] || '').toLowerCase();
-      vb = String(b[sortKey === 'env' ? 'env' : sortKey] || '').toLowerCase();
+    if (['name', 'country', 'env'].indexOf(sortKey) >= 0) {
+      va = String(a[sortKey] || '').toLowerCase();
+      vb = String(b[sortKey] || '').toLowerCase();
       return va < vb ? -sortDir : va > vb ? sortDir : 0;
-    } else { va = (a.scores || {})[sortKey] || 0; vb = (b.scores || {})[sortKey] || 0; }
+    }
+    if (sortKey === 'afi' || sortKey === 'tier' || sortKey === 'rank') { va = afi(a); vb = afi(b); }
+    else { va = (a.scores || {})[sortKey] || 0; vb = (b.scores || {})[sortKey] || 0; }
     return (va - vb) * sortDir;
   });
 
-  $('#rankBody').innerHTML = rows.map(function (s, i) {
+  body.innerHTML = rows.map(function (s, i) {
     var score = afi(s), t = AFI.tier(score), sc = s.scores || {};
     return '<tr data-id="' + esc(s.id) + '">' +
       '<td class="num" style="color:var(--text-faint)">' + (i + 1) + '</td>' +
@@ -374,8 +365,11 @@ function radar(site) {
 function select(id, pan) {
   var s = all().filter(function (x) { return x.id === id; })[0];
   if (!s) return;
-  selectedId = id;
 
+  /* No drawer on this page — hand off to the map page, which deep-links by hash. */
+  if (!$('#detail')) { window.location.href = '/index.html#' + encodeURIComponent(id); return; }
+
+  selectedId = id;
   var score = afi(s), t = AFI.tier(score), col = tierColor(t);
 
   var bars = AFI.CRITERIA.map(function (c) {
@@ -385,16 +379,18 @@ function select(id, pan) {
       '<span style="text-align:right;color:var(--text)">' + v + '</span></div>';
   }).join('');
 
+  function row(k, v) { return '<dt>' + k + '</dt><dd>' + v + '</dd>'; }
+
   $('#detailIn').innerHTML =
     '<button class="detail-close" id="detailClose" aria-label="Close">✕</button>' +
     '<h3>' + esc(s.flag || '') + ' ' + esc(s.name) + '</h3>' +
-    '<p class="sub">' + esc(s.alias && s.alias !== s.name ? s.alias + ' · ' : '') +
-      esc(s.operator || '') + '</p>' +
+    '<p class="sub">' + esc(s.alias && s.alias !== s.name ? s.alias + ' · ' : '') + esc(s.operator || '') + '</p>' +
     '<div class="afi-hero">' +
       '<span class="afi-big" style="color:' + col + '">' + score.toFixed(1) + '</span>' +
       '<div><span class="afi-tier ' + t.cls + '">TIER ' + t.code + ' · ' + esc(t.name.toUpperCase()) + '</span>' +
       '<div style="font-family:var(--mono);font-size:.68rem;color:var(--text-faint);margin-top:6px">' +
-      'Analog Fidelity Index · current weighting</div></div>' +
+      'Analog Fidelity Index · <a href="/fidelity-index.html">' +
+      (isDefaultWeighting() ? 'default weighting' : 'your weighting') + '</a></div></div>' +
     '</div>' +
     radar(s) +
     '<div class="bars">' + bars + '</div>' +
@@ -415,36 +411,31 @@ function select(id, pan) {
     '</dl>' +
     (s.local ? '<div class="callout" style="margin-top:14px">Added by you in this browser. ' +
       'It is not part of the published dataset until reviewed.</div>' : '') +
-    '<div class="btn-row"><a class="btn" href="https://www.openstreetmap.org/?mlat=' + s.lat +
-      '&mlon=' + s.lon + '#map=9/' + s.lat + '/' + s.lon + '" target="_blank" rel="noopener">View on OSM ↗</a>' +
-      '<a class="btn" href="#submit" id="challengeBtn">Challenge this score</a></div>';
-
-  function row(k, v) { return '<dt>' + k + '</dt><dd>' + v + '</dd>'; }
+    '<div class="btn-row">' +
+      '<a class="btn" href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lon +
+        '#map=9/' + s.lat + '/' + s.lon + '" target="_blank" rel="noopener">View on OSM ↗</a>' +
+      '<a class="btn" href="/submit.html?site=' + encodeURIComponent(s.id) + '">Challenge this score</a>' +
+    '</div>';
 
   var d = $('#detail');
   d.classList.add('open');
   d.setAttribute('aria-hidden', 'false');
   $('#detailClose').addEventListener('click', closeDetail);
-  var cb = $('#challengeBtn');
-  if (cb) cb.addEventListener('click', function () {
-    closeDetail();
-    $('#f_kind').value = 'score';
-    $('#f_name').value = s.name;
-    $('#f_country').value = s.country;
-    $('#f_lat').value = s.lat; $('#f_lon').value = s.lon;
-    AFI.CRITERIA.forEach(function (c) {
-      var el = $('#s_' + c.key); if (el) el.value = (s.scores || {})[c.key] || 0;
-    });
-  });
 
-  if (pan && markers[s.id]) { map.setView([s.lat, s.lon], Math.max(map.getZoom(), 5)); markers[s.id].openPopup(); }
+  if (pan && markers[s.id]) {
+    map.setView([s.lat, s.lon], Math.max(map.getZoom(), 5));
+    markers[s.id].openPopup();
+  }
   drawList(filtered());
 }
 
 function closeDetail() {
-  var d = $('#detail');
+  var d = $('#detail'); if (!d) return;
   d.classList.remove('open');
   d.setAttribute('aria-hidden', 'true');
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDetail(); });
 
@@ -459,11 +450,13 @@ function drawStats() {
     var code = AFI.tier(afi(s)).code;
     if (code === 'IV' || code === 'V') high++;
   });
-  $('#statSites').textContent = list.length;
-  $('#statCountries').textContent = Object.keys(countries).length;
-  $('#statActive').textContent = active;
-  $('#statPeak').textContent = high;
-  $('#siteCountEyebrow').textContent = list.length;
+  var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+  set('statSites', list.length);
+  set('statCountries', Object.keys(countries).length);
+  set('statActive', active);
+  set('statPeak', high);
+  $$('[data-count="sites"]').forEach(function (el) { el.textContent = list.length; });
+  $$('[data-count="countries"]').forEach(function (el) { el.textContent = Object.keys(countries).length; });
 }
 
 /* ───────────────────────── exports ───────────────────────── */
@@ -498,24 +491,31 @@ function toCSV() {
   var cols = ['id', 'name', 'operator', 'country', 'region', 'lat', 'lon', 'precision', 'env', 'kind',
     'target', 'status', 'since', 'crew', 'duration', 'url', 'afi_default', 'afi_current', 'tier']
     .concat(AFI.CRITERIA.map(function (c) { return 'score_' + c.key; }));
-  var esc2 = function (v) {
+  var cell = function (v) {
     v = v == null ? '' : String(v);
     return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   };
   var lines = [cols.join(',')];
   exportRows().forEach(function (s) {
     lines.push(cols.map(function (c) {
-      if (c.indexOf('score_') === 0) return esc2((s.scores || {})[c.slice(6)]);
-      return esc2(s[c]);
+      if (c.indexOf('score_') === 0) return cell((s.scores || {})[c.slice(6)]);
+      return cell(s[c]);
     }).join(','));
   });
   return lines.join('\n');
 }
 
+var DL = {
+  json: function () { download('analog-atlas.json', 'application/json', JSON.stringify(exportRows(), null, 2)); },
+  geo:  function () { download('analog-atlas.geojson', 'application/geo+json', toGeoJSON()); },
+  csv:  function () { download('analog-atlas.csv', 'text/csv', toCSV()); }
+};
+
 /* ───────────────────────── submission form ───────────────────────── */
 
 function renderScoreInputs() {
-  $('#scoreInputs').innerHTML = AFI.CRITERIA.map(function (c) {
+  var el = $('#scoreInputs'); if (!el) return;
+  el.innerHTML = AFI.CRITERIA.map(function (c) {
     return '<div class="field"><label for="s_' + c.key + '" title="' + esc(c.detail) + '">' +
       c.code + ' · ' + esc(c.name.split(' ')[0]) + '</label>' +
       '<input id="s_' + c.key + '" name="score_' + c.key + '" type="number" min="0" max="5" step="1" value="0"></div>';
@@ -523,18 +523,19 @@ function renderScoreInputs() {
 }
 
 function readForm() {
-  var f = $('#siteForm');
+  var f = $('#siteForm'); if (!f) return null;
   var scores = {};
   AFI.CRITERIA.forEach(function (c) {
-    var v = Number(($('#s_' + c.key) || {}).value || 0);
+    var el = $('#s_' + c.key);
+    var v = Number((el && el.value) || 0);
     scores[c.key] = Math.max(0, Math.min(5, isNaN(v) ? 0 : v));
   });
   var lat = parseFloat(f.lat.value), lon = parseFloat(f.lon.value);
   if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
   return {
     id: 'local-' + Date.now().toString(36),
-    name: f.name.value.trim(),
-    alias: '', operator: f.operator.value.trim(), country: f.country.value.trim(),
+    name: f.name.value.trim(), alias: '',
+    operator: f.operator.value.trim(), country: f.country.value.trim(),
     flag: '📍', region: 'User submitted',
     lat: lat, lon: lon, precision: 'approx',
     env: f.environment.value, kind: 'habitat', target: f.target.value,
@@ -545,56 +546,79 @@ function readForm() {
 }
 
 function msg(kind, text) {
-  var m = $('#formMsg');
+  var m = $('#formMsg'); if (!m) return;
   m.className = 'msg ' + kind;
   m.textContent = text;
 }
 
 function addLocal(site) {
   localSites.push(site);
-  saveLocal();
-  buildFilters();
-  refresh();
-  drawStats();
-  renderLocalList();
+  saveLocal(); buildFilters(); refresh(); drawStats(); renderLocalList();
 }
 
 function renderLocalList() {
-  var el = $('#localList');
+  var el = $('#localList'); if (!el) return;
   if (!localSites.length) {
     el.innerHTML = '<span style="color:var(--text-faint)">Nothing added yet.</span>';
     return;
   }
   el.innerHTML = localSites.map(function (s) {
     return '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line-soft)">' +
-      '<a href="#atlas" data-goto="' + esc(s.id) + '">' + esc(s.name) + '</a>' +
+      '<a href="/index.html#' + encodeURIComponent(s.id) + '">' + esc(s.name) + '</a>' +
       '<span style="color:var(--violet)">' + afi(s).toFixed(0) + '</span></div>';
   }).join('');
-  $$('#localList [data-goto]').forEach(function (a) {
-    a.addEventListener('click', function () { setTimeout(function () { select(a.dataset.goto, true); }, 260); });
+}
+
+/* Prefill the form when arriving from a record's "Challenge this score". */
+function prefillFromQuery() {
+  var f = $('#siteForm'); if (!f) return;
+  var m = /[?&]site=([^&]+)/.exec(window.location.search);
+  if (!m) return;
+  var s = all().filter(function (x) { return x.id === decodeURIComponent(m[1]); })[0];
+  if (!s) return;
+
+  $('#f_kind').value = 'score';
+  f.name.value = s.name;
+  f.operator.value = s.operator || '';
+  f.country.value = s.country || '';
+  f.lat.value = s.lat; f.lon.value = s.lon;
+  if (s.url) f.url.value = s.url;
+  f.crew.value = s.crew || '';
+  f.duration.value = s.duration || '';
+  f.environment.value = s.env; f.target.value = s.target; f.status.value = s.status;
+  AFI.CRITERIA.forEach(function (c) {
+    var el = $('#s_' + c.key); if (el) el.value = (s.scores || {})[c.key] || 0;
   });
+  var note = $('#prefillNote');
+  if (note) {
+    note.style.display = 'block';
+    note.innerHTML = 'Pre-filled from <b>' + esc(s.name) + '</b> — currently scored ' +
+      '<b>' + AFI.score(s).toFixed(1) + '</b> (Tier ' + AFI.tier(AFI.score(s)).code + ') on the ' +
+      'default weighting. Change the numbers you disagree with and say why in the evidence box.';
+  }
 }
 
 function wireForm() {
-  var form = $('#siteForm');
+  var form = $('#siteForm'); if (!form) return;
 
-  $('#addLocalOnly').addEventListener('click', function () {
+  var addBtn = $('#addLocalOnly');
+  if (addBtn) addBtn.addEventListener('click', function () {
     var s = readForm();
     if (!s || !s.name || !s.country) { msg('err', 'Name, country and valid coordinates are required.'); return; }
     addLocal(s);
-    msg('ok', '“' + s.name + '” added to your map. It has not been sent anywhere.');
-    setTimeout(function () { select(s.id, true); document.getElementById('atlas').scrollIntoView(); }, 300);
+    msg('ok', '“' + s.name + '” added to your map. It has not been sent anywhere. ' +
+      'Open the map page to see it.');
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var s = readForm();
     if (!s || !s.name || !s.country) { msg('err', 'Name, country and valid coordinates are required.'); return; }
-    $('#f_afi').value = AFI.score(s).toFixed(1);
+    var afiField = $('#f_afi');
+    if (afiField) afiField.value = AFI.score(s).toFixed(1);
 
-    var data = new FormData(form);
     var body = new URLSearchParams();
-    data.forEach(function (v, k) { body.append(k, v); });
+    new FormData(form).forEach(function (v, k) { body.append(k, v); });
 
     fetch('/', {
       method: 'POST',
@@ -617,12 +641,14 @@ function wireForm() {
     });
   });
 
-  $('#exportLocal').addEventListener('click', function () {
+  var ex = $('#exportLocal');
+  if (ex) ex.addEventListener('click', function () {
     if (!localSites.length) { msg('err', 'You have not added any locations yet.'); return; }
     download('analog-atlas-my-sites.json', 'application/json', JSON.stringify(localSites, null, 2));
   });
 
-  $('#clearLocal').addEventListener('click', function () {
+  var cl = $('#clearLocal');
+  if (cl) cl.addEventListener('click', function () {
     if (!localSites.length) return;
     if (!confirm('Remove all ' + localSites.length + ' locations you added in this browser?')) return;
     localSites = []; saveLocal(); buildFilters(); refresh(); drawStats(); renderLocalList();
@@ -657,28 +683,27 @@ function nasaSearch(q) {
       var thumb = pick.links[0].href;
       var data = (pick.data && pick.data[0]) || {};
       return {
-        thumb: thumb,
-        medium: thumb.replace('~thumb.jpg', '~medium.jpg'),
-        title: data.title || q,
-        center: data.center || 'NASA'
+        thumb: thumb, medium: thumb.replace('~thumb.jpg', '~medium.jpg'),
+        title: data.title || q, center: data.center || 'NASA'
       };
     })
     .catch(function () { return null; });
 }
 
 function loadHero() {
+  var el = $('#heroImg'); if (!el) return;
   nasaSearch('Mars surface panorama').then(function (img) {
     if (!img) return;
-    var el = $('#heroImg');
     el.onerror = function () { el.onerror = null; el.src = img.thumb; };
     el.src = img.medium;
     el.alt = img.title;
-    $('#heroCredit').textContent = img.title.slice(0, 90) + ' — ' + img.center;
+    var c = $('#heroCredit');
+    if (c) c.textContent = img.title.slice(0, 90) + ' — ' + img.center;
   });
 }
 
 function loadGallery() {
-  var g = $('#gallery');
+  var g = $('#gallery'); if (!g) return;
   g.innerHTML = NASA_QUERIES.map(function (_, i) {
     return '<figure class="shot" data-i="' + i + '"><figcaption>loading…</figcaption></figure>';
   }).join('');
@@ -691,8 +716,7 @@ function loadGallery() {
       if (!img) { fig.querySelector('figcaption').textContent = spec.cap + ' — image unavailable'; return; }
       ok++;
       var im = new Image();
-      im.loading = 'lazy';
-      im.alt = img.title;
+      im.loading = 'lazy'; im.alt = img.title;
       im.onerror = function () { im.onerror = null; im.src = img.thumb; };
       im.src = img.medium;
       fig.insertBefore(im, fig.firstChild);
@@ -701,7 +725,8 @@ function loadGallery() {
   });
 
   setTimeout(function () {
-    $('#galleryNote').textContent = ok
+    var n = $('#galleryNote'); if (!n) return;
+    n.textContent = ok
       ? ok + ' images retrieved live from the NASA Image and Video Library. Public domain; NASA does not endorse this site.'
       : 'NASA imagery could not be reached from this network — the page falls back to its procedural star field.';
   }, 4000);
@@ -709,14 +734,12 @@ function loadGallery() {
   loadPexels();
 }
 
-/* Optional Pexels strip. Requires PEXELS_API_KEY in the Netlify environment;
-   silently does nothing if the function is absent or unconfigured. */
 function loadPexels() {
   fetch('/.netlify/functions/pexels?query=' + encodeURIComponent('desert night sky stars'))
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j || !j.photos || !j.photos.length) return;
-      var g = $('#gallery');
+      var g = $('#gallery'); if (!g) return;
       j.photos.slice(0, 4).forEach(function (p) {
         var fig = document.createElement('figure');
         fig.className = 'shot';
@@ -740,16 +763,21 @@ function refresh() {
   drawList(list);
   drawTable(list);
   renderLocalList();
+  renderWeightReadout();
 }
 
 function wireFilters() {
+  if (!$('#q')) return;
   ['q', 'fRegion', 'fEnv', 'fTarget', 'fStatus', 'fTier'].forEach(function (id) {
     var el = document.getElementById(id);
-    el.addEventListener(id === 'q' ? 'input' : 'change', refresh);
+    if (el) el.addEventListener(id === 'q' ? 'input' : 'change', refresh);
   });
-  $('#clearFilters').addEventListener('click', function () {
+  var c = $('#clearFilters');
+  if (c) c.addEventListener('click', function () {
     $('#q').value = '';
-    ['fRegion', 'fEnv', 'fTarget', 'fStatus', 'fTier'].forEach(function (id) { document.getElementById(id).value = ''; });
+    ['fRegion', 'fEnv', 'fTarget', 'fStatus', 'fTier'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.value = '';
+    });
     refresh();
   });
 }
@@ -766,31 +794,39 @@ function wireSorting() {
 }
 
 function wireDownloads() {
-  function bind(id, fn) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener('click', function (e) { e.preventDefault(); fn(); });
-  }
-  var j = function () { download('analog-atlas.json', 'application/json', JSON.stringify(exportRows(), null, 2)); };
-  var g = function () { download('analog-atlas.geojson', 'application/geo+json', toGeoJSON()); };
-  var c = function () { download('analog-atlas.csv', 'text/csv', toCSV()); };
-  bind('dlJson', j); bind('dlGeo', g); bind('dlCsv', c);
-  bind('footJson', j); bind('footGeo', g); bind('footCsv', c);
+  $$('[data-dl]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var fn = DL[el.getAttribute('data-dl')];
+      if (fn) fn();
+    });
+  });
 }
 
 function wirePresets() {
-  $('#resetWeights').addEventListener('click', function () {
-    var d = {}; AFI.CRITERIA.forEach(function (c) { d[c.key] = c.weight; });
-    applyPreset(d);
+  var defaults = {};
+  AFI.CRITERIA.forEach(function (c) { defaults[c.key] = c.weight; });
+  var map_ = {
+    resetWeights: defaults,
+    presetBehav: { isolation: .26, environment: .03, duration: .26, eva: .04, comms: .16, closure: .06, ops: .11, science: .08 },
+    presetEVA:   { isolation: .08, environment: .18, duration: .06, eva: .27, comms: .10, closure: .05, ops: .21, science: .05 },
+    presetGeo:   { isolation: .05, environment: .34, duration: .04, eva: .10, comms: .04, closure: .03, ops: .12, science: .28 }
+  };
+  Object.keys(map_).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function () { applyPreset(map_[id]); });
   });
-  $('#presetBehav').addEventListener('click', function () {
-    applyPreset({ isolation: .26, environment: .03, duration: .26, eva: .04, comms: .16, closure: .06, ops: .11, science: .08 });
-  });
-  $('#presetEVA').addEventListener('click', function () {
-    applyPreset({ isolation: .08, environment: .18, duration: .06, eva: .27, comms: .10, closure: .05, ops: .21, science: .05 });
-  });
-  $('#presetGeo').addEventListener('click', function () {
-    applyPreset({ isolation: .05, environment: .34, duration: .04, eva: .10, comms: .04, closure: .03, ops: .12, science: .28 });
-  });
+}
+
+/* Open a record straight from a URL like /index.html#hiseas */
+function wireHashDeepLink() {
+  if (!$('#detail')) return;
+  var open = function () {
+    var id = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
+    if (id) select(id, true);
+  };
+  open();
+  window.addEventListener('hashchange', open);
 }
 
 function boot() {
@@ -807,10 +843,12 @@ function boot() {
   wireDownloads();
   wirePresets();
   wireForm();
+  prefillFromQuery();
   refresh();
   drawStats();
   loadHero();
   loadGallery();
+  wireHashDeepLink();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

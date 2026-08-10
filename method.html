@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method — The Analog Atlas</title>
+<meta name="description" content="How the fidelity scores were made, what the coordinates mean, what the atlas includes, and the sources behind it.">
+<meta name="theme-color" content="#05060c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="method">
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<div class="page">
+<nav id="shellNav"></nav>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Method</p>
+    <h1>Where the scores come from, and where to distrust them</h1>
+
+    <div class="grid grid-2" style="margin-bottom:30px">
+      <div class="card">
+        <h3>What the scores are</h3>
+        <p>
+          Each score is an editorial judgment against the written anchors, made from public
+          documentation: operator materials, mission reports, peer-reviewed papers and press
+          coverage. The anchors are public and the arithmetic is open, so the method repeats.
+          A second assessor will not produce identical numbers. Treat the scores as a structured
+          argument, not a measurement.
+        </p>
+      </div>
+      <div class="card">
+        <h3>What the scores are not</h3>
+        <p>
+          This is not an official rating from
+          <a href="https://analogstandards.space/" rel="noopener">analogstandards.space</a>, from
+          IGSA-STD-1, or from any operator. It is an independent index built in the same spirit.
+          No station reviewed or endorsed its score. If an operator disagrees, the operator is
+          probably right. The <a href="/submit.html">submission form</a> is the place to say so.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Coordinates</h3>
+        <p>
+          Each record is marked <b>exact</b> or <b>approx</b>. Exact means a published position
+          for the facility. Approx means the settlement, crater, valley or campus that hosts it,
+          usually correct to a few kilometers. Several stations do not publish a precise position.
+          Do not navigate by this map.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Selection</h3>
+        <p>
+          Included: crewed habitats and chambers, recurring mission campaigns, expedition and
+          winter-over environments used as formal spaceflight analogs, and field sites of
+          established planetary standing. Excluded: themed attractions with no research or
+          training role, one-off publicity simulations, and proposed stations with no design
+          record. Planned facilities appear but score zero until a crew flies.
+        </p>
+      </div>
+    </div>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://analogstandards.space/" rel="noopener">analogstandards.space</a>, the standards work that prompted this rubric.</li>
+      <li>Global Standardization of Analog Space Missions, and IGSA-STD-1 (2023).</li>
+      <li>Classifying analogue scenarios and fidelity for deep-space behavioural research — <i>Frontiers in Space Technologies</i>, 2025 (EFCSA).</li>
+      <li>Space analogs and behavioral health performance research, ESA Topical Team — <i>npj Microgravity</i>, 2024.</li>
+      <li><a href="https://www.nasa.gov/analog-missions/" rel="noopener">NASA Analog Missions</a>: HERA, CHAPEA, NEEMO, D-RATS.</li>
+      <li><a href="https://oewf.org/en/amadee-program/" rel="noopener">Austrian Space Forum</a>: the AMADEE program and the 2025 World's Biggest Analog.</li>
+      <li><a href="https://mdrs.marssociety.org/" rel="noopener">Mars Desert Research Station</a> crew reports and Mars Society station records.</li>
+      <li><a href="https://samb2.space/" rel="noopener">SAM</a>, <a href="https://www.hi-seas.org/" rel="noopener">HI-SEAS</a>, <a href="https://lunares.space/" rel="noopener">LunAres</a>, <a href="https://www.astronaut.center/" rel="noopener">AATC</a>, <a href="https://astrolandagency.com/" rel="noopener">Astroland</a>, <a href="https://hydronaut.eu/en" rel="noopener">Hydronaut</a>, <a href="https://www.d-mars.org/" rel="noopener">D-MARS</a>, <a href="https://www.habitatmarte.com/" rel="noopener">Habitat Marte</a>, <a href="https://www.jsri.space/analog-missions" rel="noopener">JSRI</a>, <a href="https://kenyamarssociety.org/" rel="noopener">Mars Society Kenya</a>.</li>
+      <li><a href="https://blogs.esa.int/concordia/" rel="noopener">ESA Concordia</a>, CAVES and PANGAEA. DLR and ESA LUNA and :envihab.</li>
+      <li><a href="https://wiki.astro-chasm.org/" rel="noopener">CHASM Analog Wiki</a> and <a href="https://marspedia.org/List_of_Analog_Station_Efforts" rel="noopener">Marspedia</a>.</li>
+      <li>Imagery: <a href="https://images.nasa.gov" rel="noopener">NASA Image and Video Library</a>, and <a href="https://www.pexels.com" rel="noopener">Pexels</a> when a key is set.</li>
+    </ul>
+
+    <h2 style="margin-top:36px">Data</h2>
+    <p class="lede">
+      The build step validates the dataset and fails on a duplicate ID, an out-of-range coordinate
+      or an out-of-range score. It then writes three files. The same three download from any page
+      under your current weighting. The dataset is CC BY 4.0. Attribute "The Analog Atlas".
+    </p>
+    <div class="btn-row">
+      <button class="btn" data-dl="json">⬇ JSON</button>
+      <button class="btn" data-dl="geo">⬇ GeoJSON</button>
+      <button class="btn" data-dl="csv">⬇ CSV</button>
+      <a class="btn" href="/index.html">Back to the map</a>
+    </div>
+  </div>
+</section>
+
+<footer id="shellFooter"></footer>
+</div>
+
+<script src="/assets/js/standards.js"></script>
+<script src="/assets/js/sites.js"></script>
+<script src="/assets/js/shell.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

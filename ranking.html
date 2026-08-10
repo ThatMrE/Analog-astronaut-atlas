@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking — The Analog Atlas</title>
+<meta name="description" content="Every analog astronaut mission location ranked by fidelity, with all eight criterion scores.">
+<meta name="theme-color" content="#05060c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="ranking">
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<div class="page">
+<nav id="shellNav"></nav>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">03 · Ranking</p>
+    <h1>Ranked by fidelity</h1>
+    <p class="lede">
+      Click a column header to sort. Click a row for the full record. The table uses your current
+      weighting, so it is an argument you can re-run rather than a league table. Planned and
+      canceled stations score zero throughout and sit at the bottom by design.
+    </p>
+
+    <div class="weight-readout" id="weightReadout"></div>
+
+    <div class="filters filters-inline">
+      <input type="search" id="q" placeholder="Search name, operator, country…" aria-label="Search sites">
+      <select id="fRegion" aria-label="Filter by region"><option value="">All regions</option></select>
+      <select id="fEnv" aria-label="Filter by environment"><option value="">All environments</option></select>
+      <select id="fTarget" aria-label="Filter by target body"><option value="">All targets</option></select>
+      <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+      <select id="fTier" aria-label="Filter by tier">
+        <option value="">All tiers</option>
+        <option value="V">Tier V</option><option value="IV">Tier IV</option>
+        <option value="III">Tier III</option><option value="II">Tier II</option>
+        <option value="I">Tier I</option>
+      </select>
+      <button class="btn" id="clearFilters">Clear</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="rankTable">
+        <thead>
+          <tr>
+            <th data-sort="rank" class="num">#</th>
+            <th data-sort="name">Location</th>
+            <th data-sort="country">Country</th>
+            <th data-sort="env">Environment</th>
+            <th data-sort="afi" class="num">AFI</th>
+            <th data-sort="tier">Tier</th>
+            <th data-sort="isolation" class="num" title="Isolation &amp; confinement">ISO</th>
+            <th data-sort="environment" class="num" title="Environmental analogy">ENV</th>
+            <th data-sort="duration" class="num" title="Duration">DUR</th>
+            <th data-sort="eva" class="num" title="EVA &amp; suit">EVA</th>
+            <th data-sort="comms" class="num" title="Comms latency &amp; autonomy">COM</th>
+            <th data-sort="closure" class="num" title="Resource closure">CLO</th>
+            <th data-sort="ops" class="num" title="Operational realism">OPS</th>
+            <th data-sort="science" class="num" title="Scientific rigor">SCI</th>
+          </tr>
+        </thead>
+        <tbody id="rankBody"></tbody>
+      </table>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" data-dl="json">⬇ JSON</button>
+      <button class="btn" data-dl="geo">⬇ GeoJSON</button>
+      <button class="btn" data-dl="csv">⬇ CSV</button>
+      <a class="btn" href="/index.html">Back to the map</a>
+    </div>
+  </div>
+</section>
+
+<footer id="shellFooter"></footer>
+</div>
+
+<aside class="detail" id="detail" aria-hidden="true"><div class="detail-in" id="detailIn"></div></aside>
+
+<script src="/assets/js/standards.js"></script>
+<script src="/assets/js/sites.js"></script>
+<script src="/assets/js/shell.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

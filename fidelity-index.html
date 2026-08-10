@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fidelity index — The Analog Atlas</title>
+<meta name="description" content="The Analog Fidelity Index: eight criteria scored 0-5 against written anchors, weighted to 0-100 across five tiers.">
+<meta name="theme-color" content="#05060c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="fidelity">
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<div class="page">
+<nav id="shellNav"></nav>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">02 · The rubric</p>
+    <h1>The Analog Fidelity Index</h1>
+    <p class="lede">
+      Eight criteria. Each one scores 0–5 against the anchors below. The scores combine as a
+      weighted mean on 0–100. The weights here are the defaults. Move a slider and the map, the
+      list and the ranking all re-rank. Your weighting stays in this browser.
+    </p>
+    <p class="lede">
+      The right weighting depends on the question. A behavioral-health researcher raises isolation
+      and duration. An EVA engineer raises suit and operations. An ISRU team cares mostly about
+      the ground outside.
+    </p>
+
+    <div class="card" style="margin:26px 0">
+      <h3 style="margin-bottom:16px">Weighting</h3>
+      <div class="weights" id="weightPanel"></div>
+      <div class="btn-row" style="margin-top:18px">
+        <button class="btn" id="resetWeights">Defaults</button>
+        <button class="btn" id="presetBehav">Behavioral health</button>
+        <button class="btn" id="presetEVA">Surface operations</button>
+        <button class="btn" id="presetGeo">Field science</button>
+      </div>
+    </div>
+
+    <div class="grid grid-2" id="critGrid"></div>
+
+    <h2 style="margin:44px 0 14px">Tiers</h2>
+    <div class="tiers" id="tierLegend"></div>
+
+    <div class="callout" style="margin-top:26px">
+      This index is independent. It is not a rating from
+      <a href="https://analogstandards.space/" rel="noopener">analogstandards.space</a>, from
+      IGSA-STD-1, or from any operator. No station reviewed its own score here. See the
+      <a href="/method.html">method page</a>.
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/ranking.html">Next: the ranking →</a>
+      <a class="btn" href="/index.html">Back to the map</a>
+    </div>
+  </div>
+</section>
+
+<footer id="shellFooter"></footer>
+</div>
+
+<script src="/assets/js/standards.js"></script>
+<script src="/assets/js/sites.js"></script>
+<script src="/assets/js/shell.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

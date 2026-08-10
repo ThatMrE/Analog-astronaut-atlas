@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a location — The Analog Atlas</title>
+<meta name="description" content="Add an analog astronaut mission location, correct a coordinate, or challenge a fidelity score.">
+<meta name="theme-color" content="#05060c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="submit">
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<div class="page">
+<nav id="shellNav"></nav>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Contribute</p>
+    <h1>Add a location, or correct one</h1>
+    <p class="lede">
+      This atlas is incomplete. New habitats open every year. Several 2025 World's Biggest Analog
+      nodes are not documented in public. Some coordinates here name the host village, not the
+      airlock. If you run a station, flew a mission, or know better, tell the atlas.
+    </p>
+
+    <div class="grid grid-2" style="align-items:start;margin-top:26px">
+      <div class="form-card">
+        <div class="form-note">
+          <b>Two things happen when you submit.</b> The record goes on your own map at once and
+          stays in this browser. It also goes to the maintainers for review. Nothing you submit
+          changes what other visitors see until a person checks it.
+        </div>
+        <div class="form-note" id="prefillNote" style="display:none"></div>
+
+        <form id="siteForm" name="analog-site" method="POST" action="/success" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="analog-site">
+          <p class="hidden-form"><label>Leave blank: <input name="bot-field"></label></p>
+
+          <div class="field">
+            <label for="f_kind">Submission type</label>
+            <select id="f_kind" name="submission_type">
+              <option value="new">New location</option>
+              <option value="correction">Correction</option>
+              <option value="coords">Better coordinates</option>
+              <option value="score">Score challenge</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f_name">Location or mission name *</label>
+            <input id="f_name" name="name" required placeholder="e.g. Lunares Research Station">
+          </div>
+
+          <div class="filter-row">
+            <div class="field">
+              <label for="f_operator">Operator</label>
+              <input id="f_operator" name="operator" placeholder="Who runs it">
+            </div>
+            <div class="field">
+              <label for="f_country">Country *</label>
+              <input id="f_country" name="country" required placeholder="e.g. Poland">
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="field">
+              <label for="f_lat">Latitude *</label>
+              <input id="f_lat" name="lat" required type="number" step="any" min="-90" max="90" placeholder="53.1799">
+            </div>
+            <div class="field">
+              <label for="f_lon">Longitude *</label>
+              <input id="f_lon" name="lon" required type="number" step="any" min="-180" max="180" placeholder="16.7420">
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="field">
+              <label for="f_env">Environment</label>
+              <select id="f_env" name="environment">
+                <option value="desert">Desert</option>
+                <option value="volcanic">Volcanic</option>
+                <option value="polar">Polar</option>
+                <option value="arctic">Arctic</option>
+                <option value="cave">Cave or lava tube</option>
+                <option value="underwater">Underwater</option>
+                <option value="crater">Impact crater</option>
+                <option value="altitude">High altitude</option>
+                <option value="chamber">Sealed chamber</option>
+                <option value="analog-terrain">Analog terrain</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f_target">Target body</label>
+              <select id="f_target" name="target">
+                <option>Mars</option><option>Moon</option>
+                <option>Moon &amp; Mars</option><option>Deep space</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="field">
+              <label for="f_status">Status</label>
+              <select id="f_status" name="status">
+                <option value="active">Active</option><option value="seasonal">Seasonal</option>
+                <option value="dormant">Dormant</option><option value="planned">Planned</option>
+                <option value="historic">Historic</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f_url">Website</label>
+              <input id="f_url" name="url" type="url" placeholder="https://">
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="field">
+              <label for="f_crew">Crew size</label>
+              <input id="f_crew" name="crew" placeholder="e.g. 6">
+            </div>
+            <div class="field">
+              <label for="f_duration">Mission length</label>
+              <input id="f_duration" name="duration" placeholder="e.g. 2 weeks">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f_summary">Description</label>
+            <textarea id="f_summary" name="summary" placeholder="What is it, what does a mission there involve, and why is it a credible analog?"></textarea>
+          </div>
+
+          <label class="group-label">Fidelity self-assessment (0–5 each)</label>
+          <div class="score-grid" id="scoreInputs"></div>
+          <p class="hint" style="margin-top:8px">
+            The anchors for each criterion are on the
+            <a href="/fidelity-index.html">fidelity index page</a>.
+          </p>
+
+          <div class="field" style="margin-top:16px">
+            <label for="f_evidence">Evidence and sources</label>
+            <textarea id="f_evidence" name="evidence" placeholder="Mission reports, papers, the station website — anything a reviewer can check."></textarea>
+          </div>
+
+          <div class="filter-row">
+            <div class="field">
+              <label for="f_by">Your name</label>
+              <input id="f_by" name="submitted_by" placeholder="Optional">
+            </div>
+            <div class="field">
+              <label for="f_email">Email</label>
+              <input id="f_email" name="email" type="email" placeholder="Optional, for follow-up">
+            </div>
+          </div>
+
+          <input type="hidden" name="computed_afi" id="f_afi">
+
+          <div class="btn-row" style="margin-top:6px">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="button" class="btn" id="addLocalOnly">Add to my map only</button>
+          </div>
+          <div class="msg" id="formMsg" role="status"></div>
+        </form>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>Your additions</h3>
+          <p style="margin-bottom:14px">
+            Locations you added in this browser. They show on the map in violet and appear in
+            filters, ranking and every export. They stay on your device unless you submit the form.
+          </p>
+          <div id="localList" style="font-family:var(--mono);font-size:.8rem;color:var(--text-dim)"></div>
+          <div class="btn-row">
+            <button class="btn" id="exportLocal">⬇ Export mine</button>
+            <button class="btn" id="clearLocal">Clear mine</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Known gaps</h3>
+          <p>Help with these first:</p>
+          <ul class="tight">
+            <li>The French node of the 2025 World's Biggest Analog. It took part, but no public
+              name or location exists.</li>
+            <li>University and national habitats commissioned since 2024 with no permanent site.</li>
+            <li>Exact coordinates for records marked <b>approx</b>, where the published position
+              is a village, valley or campus.</li>
+            <li>Programs in South and Central America, West Africa and Southeast Asia. This atlas
+              under-represents them.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="shellFooter"></footer>
+</div>
+
+<script src="/assets/js/standards.js"></script>
+<script src="/assets/js/sites.js"></script>
+<script src="/assets/js/shell.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
