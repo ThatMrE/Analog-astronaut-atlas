@@ -661,22 +661,25 @@ function wireForm() {
 
 /* ───────────────────────── imagery ───────────────────────── */
 
-var NASA_QUERIES = [
-  { q: 'Mars Perseverance surface', cap: 'Martian surface' },
-  { q: 'Apollo lunar surface astronaut', cap: 'Lunar surface' },
-  { q: 'HI-SEAS analog habitat', cap: 'Analog habitat' },
-  { q: 'NEEMO aquanaut undersea', cap: 'Undersea analog' },
-  { q: 'Desert RATS rover field test', cap: 'Field analog' },
-  { q: 'HERA analog crew', cap: 'Isolation analog' },
-  { q: 'Haughton Mars Project Devon Island', cap: 'Arctic analog' },
-  { q: 'Antarctica research station', cap: 'Polar analog' },
-  { q: 'spacewalk EVA astronaut', cap: 'EVA' },
-  { q: 'Mars Dune Alpha CHAPEA', cap: 'Simulated Mars habitat' },
-  { q: 'lava tube volcanic terrain', cap: 'Volcanic analog' },
-  { q: 'Curiosity Gale Crater panorama', cap: 'Gale Crater' }
-];
+/* Every image on the site comes from the NASA Image and Video Library at run
+   time. Mark any element with data-nasa="<search terms>" and it fills itself:
+   .page-hero gets a background, figure.shot gets an <img>. Results cache in
+   sessionStorage so images hold still while you move between pages. */
+
+var IMG_CACHE = 'analog-atlas:img:v1';
+
+function cacheGet(q) {
+  try { return JSON.parse(sessionStorage.getItem(IMG_CACHE + ':' + q) || 'null'); }
+  catch (e) { return null; }
+}
+function cacheSet(q, v) {
+  try { sessionStorage.setItem(IMG_CACHE + ':' + q, JSON.stringify(v)); } catch (e) {}
+}
 
 function nasaSearch(q) {
+  var hit = cacheGet(q);
+  if (hit) return Promise.resolve(hit);
+
   return fetch('https://images-api.nasa.gov/search?media_type=image&q=' + encodeURIComponent(q))
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
@@ -686,54 +689,87 @@ function nasaSearch(q) {
       var pick = items[Math.floor(Math.random() * Math.min(items.length, 12))];
       var thumb = pick.links[0].href;
       var data = (pick.data && pick.data[0]) || {};
-      return {
-        thumb: thumb, medium: thumb.replace('~thumb.jpg', '~medium.jpg'),
-        title: data.title || q, center: data.center || 'NASA'
+      var out = {
+        thumb: thumb,
+        medium: thumb.replace('~thumb.jpg', '~medium.jpg'),
+        large: thumb.replace('~thumb.jpg', '~orig.jpg'),
+        title: data.title || q,
+        center: data.center || 'NASA'
       };
+      cacheSet(q, out);
+      return out;
     })
     .catch(function () { return null; });
 }
 
-function loadHero() {
-  var el = $('#heroImg'); if (!el) return;
-  nasaSearch('Mars surface panorama').then(function (img) {
-    if (!img) return;
-    el.onerror = function () { el.onerror = null; el.src = img.thumb; };
-    el.src = img.medium;
-    el.alt = img.title;
-    var c = $('#heroCredit');
-    if (c) c.textContent = img.title.slice(0, 90) + ' — ' + img.center;
+/* Load src, fall back to the thumbnail, then hand back whichever worked. */
+function preload(src, fallback) {
+  return new Promise(function (resolve) {
+    var im = new Image();
+    im.onload = function () { resolve(src); };
+    im.onerror = function () {
+      if (!fallback) { resolve(null); return; }
+      var f = new Image();
+      f.onload = function () { resolve(fallback); };
+      f.onerror = function () { resolve(null); };
+      f.src = fallback;
+    };
+    im.src = src;
   });
 }
 
-function loadGallery() {
-  var g = $('#gallery'); if (!g) return;
-  g.innerHTML = NASA_QUERIES.map(function (_, i) {
-    return '<figure class="shot" data-i="' + i + '"><figcaption>loading…</figcaption></figure>';
-  }).join('');
+function fillHero(el, img) {
+  return preload(img.medium, img.thumb).then(function (src) {
+    if (!src) return false;
+    el.style.backgroundImage = 'url("' + src + '")';
+    el.classList.add('has-img');
+    var credit = el.querySelector('.credit');
+    if (credit) credit.textContent = img.title.slice(0, 80) + ' · ' + img.center;
+    return true;
+  });
+}
 
-  var ok = 0;
-  NASA_QUERIES.forEach(function (spec, i) {
-    nasaSearch(spec.q).then(function (img) {
-      var fig = g.querySelector('[data-i="' + i + '"]');
-      if (!fig) return;
-      if (!img) { fig.querySelector('figcaption').textContent = spec.cap + ' — image unavailable'; return; }
-      ok++;
-      var im = new Image();
-      im.loading = 'lazy'; im.alt = img.title;
-      im.onerror = function () { im.onerror = null; im.src = img.thumb; };
-      im.src = img.medium;
-      fig.insertBefore(im, fig.firstChild);
-      fig.querySelector('figcaption').textContent = spec.cap + ' · ' + img.title.slice(0, 60);
+function fillFigure(el, img) {
+  return preload(img.medium, img.thumb).then(function (src) {
+    if (!src) { el.classList.add('img-missing'); return false; }
+    var im = new Image();
+    im.loading = 'lazy';
+    im.alt = img.title;
+    im.src = src;
+    el.insertBefore(im, el.firstChild);
+    var cap = el.querySelector('figcaption');
+    if (cap) {
+      cap.textContent = (el.dataset.caption ? el.dataset.caption + ' · ' : '') +
+        img.title.slice(0, 70);
+    }
+    el.classList.add('has-img');
+    return true;
+  });
+}
+
+function loadImagery() {
+  var slots = $$('[data-nasa]');
+  if (!slots.length) return;
+
+  var done = 0, ok = 0;
+  slots.forEach(function (el) {
+    nasaSearch(el.getAttribute('data-nasa')).then(function (img) {
+      var task = !img ? Promise.resolve(false)
+        : el.classList.contains('page-hero') ? fillHero(el, img) : fillFigure(el, img);
+      return task;
+    }).then(function (good) {
+      done++; if (good) ok++;
+      if (done === slots.length) {
+        var n = $('#imageryNote');
+        if (n) {
+          n.textContent = ok
+            ? ok + ' of ' + slots.length + ' images came live from the NASA Image and Video ' +
+              'Library. Public domain. NASA does not endorse this site.'
+            : 'NASA imagery is unreachable from this network. The pages fall back to the star field.';
+        }
+      }
     });
   });
-
-  setTimeout(function () {
-    var n = $('#galleryNote'); if (!n) return;
-    n.textContent = ok
-      ? ok + ' images retrieved live from the NASA Image and Video Library. Public domain; NASA does not endorse this site.'
-      : 'NASA imagery could not be reached from this network — the page falls back to its procedural star field.';
-  }, 4000);
 
   loadPexels();
 }
@@ -743,7 +779,8 @@ function loadPexels() {
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j || !j.photos || !j.photos.length) return;
-      var g = $('#gallery'); if (!g) return;
+      var g = $('#pexelsStrip'); if (!g) return;
+      g.hidden = false;
       j.photos.slice(0, 4).forEach(function (p) {
         var fig = document.createElement('figure');
         fig.className = 'shot';
@@ -850,8 +887,7 @@ function boot() {
   prefillFromQuery();
   refresh();
   drawStats();
-  loadHero();
-  loadGallery();
+  loadImagery();
   wireHashDeepLink();
 }
 

@@ -6,6 +6,18 @@
 [build.processing]
   skip_processing = false
 
+# The gallery page is gone. Imagery now runs through every page, and the
+# credits sit on the method page.
+[[redirects]]
+  from = "/imagery"
+  to = "/method.html"
+  status = 301
+
+[[redirects]]
+  from = "/imagery.html"
+  to = "/method.html"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

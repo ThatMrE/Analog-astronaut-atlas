@@ -17,15 +17,21 @@
 <div class="page">
 <nav id="shellNav"></nav>
 
-<section>
+<header class="page-hero" data-nasa="astronaut spacewalk EVA extravehicular activity">
   <div class="wrap">
     <p class="eyebrow">02 · The rubric</p>
     <h1>The Analog Fidelity Index</h1>
     <p class="lede">
-      Eight criteria. Each one scores 0–5 against the anchors below. The scores combine as a
-      weighted mean on 0–100. The weights here are the defaults. Move a slider and the map, the
-      list and the ranking all re-rank. Your weighting stays in this browser.
+      Eight criteria. Each one scores 0–5 against written anchors. The scores combine as a
+      weighted mean on 0–100. Move a slider and the map, the list and the ranking all re-rank.
+      Your weighting stays in this browser.
     </p>
+  </div>
+  <span class="credit"></span>
+</header>
+
+<section>
+  <div class="wrap">
     <p class="lede">
       The right weighting depends on the question. A behavioral-health researcher raises isolation
       and duration. An EVA engineer raises suit and operations. An ISRU team cares mostly about
@@ -43,7 +49,17 @@
       </div>
     </div>
 
+    <div class="shot-row" style="margin:26px 0">
+      <figure class="inline-shot" data-nasa="Antarctica winter station darkness"
+              data-caption="ISO and DUR: nine months, no flights"><figcaption></figcaption></figure>
+      <figure class="inline-shot" data-nasa="Mars rover regolith soil sample"
+              data-caption="ENV: terrain that validates flight hardware"><figcaption></figcaption></figure>
+    </div>
+
     <div class="grid grid-2" id="critGrid"></div>
+
+    <figure class="inline-shot tall" data-nasa="mission control flight controllers console"
+            data-caption="OPS: a staffed control room is the difference between a camp and a mission"><figcaption></figcaption></figure>
 
     <h2 style="margin:44px 0 14px">Tiers</h2>
     <div class="tiers" id="tierLegend"></div>

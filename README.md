@@ -19,8 +19,10 @@ Static site. No framework, no runtime dependencies. It deploys to Netlify.
 | `fidelity-index.html` | The eight criteria, their anchors, the tiers, and the weight sliders |
 | `ranking.html` | Every site in one sortable table, all criterion scores shown |
 | `submit.html` | Add a location, correct a coordinate, or challenge a score |
-| `imagery.html` | Public-domain photographs, loaded live from NASA |
-| `method.html` | Where the scores come from, and where to distrust them |
+| `method.html` | Where the scores come from, imagery credits, and where to distrust it all |
+
+Every page opens with a photographic hero and carries more images through the body. There is no
+separate gallery page.
 
 ## Files
 
@@ -107,9 +109,11 @@ Netlify detects the form at deploy time from the static `<form data-netlify="tru
 
 ## Imagery
 
-The imagery page queries the [NASA Image and Video Library](https://images.nasa.gov) on every load.
-No API key, no bundled files. If the API is unreachable the page falls back to its star field and
-says so.
+Mark any element with `data-nasa="<search terms>"` and it fills itself from the
+[NASA Image and Video Library](https://images.nasa.gov) at run time. A `.page-hero` takes a
+background image, a `figure.shot` takes an `<img>`. Results cache in `sessionStorage`, so images
+hold still as you move between pages. No API key, no bundled files. If the API is unreachable the
+pages fall back to the star field and the method page says so.
 
 Pexels needs a key, so it runs as an optional serverless proxy. Set `PEXELS_API_KEY` under **Site
 settings → Environment variables** and a Pexels strip appends itself. Leave it unset and the

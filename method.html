@@ -17,11 +17,16 @@
 <div class="page">
 <nav id="shellNav"></nav>
 
-<section>
+<header class="page-hero" data-nasa="Earth limb from orbit atmosphere">
   <div class="wrap">
     <p class="eyebrow">Method</p>
     <h1>Where the scores come from, and where to distrust them</h1>
+  </div>
+  <span class="credit"></span>
+</header>
 
+<section>
+  <div class="wrap">
     <div class="grid grid-2" style="margin-bottom:30px">
       <div class="card">
         <h3>What the scores are</h3>
@@ -64,7 +69,30 @@
       </div>
     </div>
 
-    <h2>Sources</h2>
+    <h2>Imagery</h2>
+    <p class="lede">
+      Every photograph on this site loads at run time from the
+      <a href="https://images.nasa.gov" rel="noopener">NASA Image and Video Library</a>. There is no
+      API key and no bundled file. If the API is unreachable, the pages fall back to the star field.
+      NASA material is generally not copyrighted. Read NASA's usage guidelines before you republish
+      it. NASA does not endorse this site.
+    </p>
+    <div class="shot-row" style="margin:22px 0">
+      <figure class="inline-shot" data-nasa="Apollo lunar surface astronaut boot print"
+              data-caption="Lunar surface"><figcaption></figcaption></figure>
+      <figure class="inline-shot" data-nasa="Atacama desert Chile arid terrain"
+              data-caption="Hyperarid desert"><figcaption></figcaption></figure>
+    </div>
+    <p class="hint" id="imageryNote"></p>
+    <div class="gallery" id="pexelsStrip" hidden style="margin-top:14px"></div>
+    <div class="callout" style="margin-top:18px">
+      Pexels needs an API key, so it runs through a serverless function. Set
+      <code>PEXELS_API_KEY</code> in the Netlify environment and a Pexels strip appends itself here.
+      Leave it unset and the function returns 501, then the page skips it. The key never reaches
+      the browser.
+    </div>
+
+    <h2 style="margin-top:36px">Sources</h2>
     <ul class="sources">
       <li><a href="https://analogstandards.space/" rel="noopener">analogstandards.space</a>, the standards work that prompted this rubric.</li>
       <li>Global Standardization of Analog Space Missions, and IGSA-STD-1 (2023).</li>

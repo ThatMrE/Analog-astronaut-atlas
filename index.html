@@ -24,7 +24,7 @@
 <nav id="shellNav"></nav>
 
 <!-- ═════════ MAP — first block on the page ═════════ -->
-<section class="map-first">
+<header class="page-hero slim" data-nasa="Mars Perseverance Jezero crater panorama">
   <div class="wrap">
     <div class="page-head">
       <div>
@@ -42,7 +42,12 @@
         <div class="stat"><b id="statPeak">—</b><span>Tier IV+</span></div>
       </div>
     </div>
+  </div>
+  <span class="credit"></span>
+</header>
 
+<section class="map-first">
+  <div class="wrap">
     <div class="map-shell">
       <aside class="map-side">
         <div class="filters">
@@ -88,28 +93,50 @@
 <section>
   <div class="wrap">
     <p class="eyebrow">Start here</p>
-    <h2>Four short pages explain the map</h2>
-    <div class="grid grid-4" style="margin-top:26px">
+    <h2>Three short pages explain the map</h2>
+    <div class="grid grid-3" style="margin-top:26px">
       <a class="card link-card" href="/what-counts.html">
+        <figure class="card-shot" data-nasa="HERA analog crew habitat"><figcaption></figcaption></figure>
         <div class="num">01</div><h3>What counts</h3>
         <p>Five conditions make a mission an analog astronaut mission. Three of them are the minimum.</p>
         <span class="go">Read →</span>
       </a>
       <a class="card link-card" href="/fidelity-index.html">
+        <figure class="card-shot" data-nasa="astronaut spacewalk EVA suit"><figcaption></figcaption></figure>
         <div class="num">02</div><h3>Fidelity index</h3>
         <p>Eight criteria, scored 0–5 against written anchors. Move the weights and the map re-ranks.</p>
         <span class="go">Read →</span>
       </a>
       <a class="card link-card" href="/ranking.html">
+        <figure class="card-shot" data-nasa="Curiosity Gale Crater panorama"><figcaption></figcaption></figure>
         <div class="num">03</div><h3>Ranking</h3>
         <p>All sites in one sortable table, with every criterion score shown.</p>
         <span class="go">Read →</span>
       </a>
-      <a class="card link-card" href="/method.html">
-        <div class="num">04</div><h3>Method</h3>
-        <p>Where the scores come from, what the coordinates mean, and where to distrust them.</p>
-        <span class="go">Read →</span>
-      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The range</p>
+    <h2>Ice, basalt, seabed, and a sealed room</h2>
+    <p class="lede">
+      An analog is any place that stands in for somewhere else. The atlas covers polar plateaus,
+      lava tubes, impact craters, hyperarid desert, saturation habitats on the seabed, and rooms
+      with no windows at all.
+    </p>
+    <div class="shot-row" style="margin-top:22px">
+      <figure class="inline-shot" data-nasa="Antarctica research station ice" data-caption="Polar"><figcaption></figcaption></figure>
+      <figure class="inline-shot" data-nasa="NEEMO aquanaut undersea Aquarius" data-caption="Undersea"><figcaption></figcaption></figure>
+      <figure class="inline-shot" data-nasa="Haughton Mars Project Devon Island" data-caption="Arctic"><figcaption></figcaption></figure>
+      <figure class="inline-shot" data-nasa="volcanic lava field basalt terrain" data-caption="Volcanic"><figcaption></figcaption></figure>
+    </div>
+    <p class="hint" id="imageryNote" style="margin-top:14px"></p>
+    <div class="gallery" id="pexelsStrip" hidden style="margin-top:14px"></div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/what-counts.html">What counts as a mission →</a>
+      <a class="btn" href="/method.html">Method and sources</a>
     </div>
   </div>
 </section>

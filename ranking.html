@@ -17,16 +17,21 @@
 <div class="page">
 <nav id="shellNav"></nav>
 
-<section>
+<header class="page-hero" data-nasa="Curiosity Mount Sharp Gale Crater panorama">
   <div class="wrap">
     <p class="eyebrow">03 · Ranking</p>
     <h1>Ranked by fidelity</h1>
     <p class="lede">
       Click a column header to sort. Click a row for the full record. The table uses your current
       weighting, so it is an argument you can re-run rather than a league table. Planned and
-      canceled stations score zero throughout and sit at the bottom by design.
+      canceled stations score zero and sit at the bottom by design.
     </p>
+  </div>
+  <span class="credit"></span>
+</header>
 
+<section>
+  <div class="wrap">
     <div class="weight-readout" id="weightReadout"></div>
 
     <div class="filters filters-inline">
@@ -66,6 +71,13 @@
         </thead>
         <tbody id="rankBody"></tbody>
       </table>
+    </div>
+
+    <div class="shot-row" style="margin-top:26px">
+      <figure class="inline-shot" data-nasa="HI-SEAS Mauna Loa analog habitat dome"
+              data-caption="Tier V territory: terrain, isolation and delay together"><figcaption></figcaption></figure>
+      <figure class="inline-shot" data-nasa="Meteor Crater Arizona impact structure"
+              data-caption="Excellent analog site, low mission score"><figcaption></figcaption></figure>
     </div>
 
     <div class="btn-row">

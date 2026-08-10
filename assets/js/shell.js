@@ -12,7 +12,6 @@ var PAGES = [
   { id: 'fidelity', href: '/fidelity-index.html', label: 'Fidelity index' },
   { id: 'ranking',  href: '/ranking.html',        label: 'Ranking' },
   { id: 'submit',   href: '/submit.html',         label: 'Submit' },
-  { id: 'imagery',  href: '/imagery.html',        label: 'Imagery' },
   { id: 'method',   href: '/method.html',         label: 'Method' }
 ];
 
