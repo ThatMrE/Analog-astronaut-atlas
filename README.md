@@ -1,5 +1,7 @@
 # The Analog Atlas
 
+**Live: [analog-astronaut.netlify.app](https://analog-astronaut.netlify.app/)**
+
 A map of **analog astronaut mission locations** worldwide: the habitats, sealed chambers, caves,
 deserts, ice sheets and undersea stations where people rehearse living on the Moon and Mars. Every
 site carries a score on an eight-criterion **Analog Fidelity Index**.
