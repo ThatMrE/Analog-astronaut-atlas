@@ -134,7 +134,26 @@
           </div>
 
           <label class="group-label">Fidelity self-assessment (0–5 each)</label>
-          <div class="score-grid" id="scoreInputs"></div>
+          <!-- Static so Netlify's form parser detects every field at deploy time.
+               app.js only resets the values; it does not build these. -->
+          <div class="score-grid" id="scoreInputs">
+            <div class="field"><label for="s_isolation">ISO · Isolation</label>
+              <input id="s_isolation" name="score_isolation" type="number" min="0" max="5" step="1" value="0"></div>
+            <div class="field"><label for="s_environment">ENV · Environmental</label>
+              <input id="s_environment" name="score_environment" type="number" min="0" max="5" step="1" value="0"></div>
+            <div class="field"><label for="s_duration">DUR · Duration</label>
+              <input id="s_duration" name="score_duration" type="number" min="0" max="5" step="1" value="0"></div>
+            <div class="field"><label for="s_eva">EVA · EVA</label>
+              <input id="s_eva" name="score_eva" type="number" min="0" max="5" step="1" value="0"></div>
+            <div class="field"><label for="s_comms">COM · Communication</label>
+              <input id="s_comms" name="score_comms" type="number" min="0" max="5" step="1" value="0"></div>
+            <div class="field"><label for="s_closure">CLO · Resource</label>
+              <input id="s_closure" name="score_closure" type="number" min="0" max="5" step="1" value="0"></div>
+            <div class="field"><label for="s_ops">OPS · Operational</label>
+              <input id="s_ops" name="score_ops" type="number" min="0" max="5" step="1" value="0"></div>
+            <div class="field"><label for="s_science">SCI · Scientific</label>
+              <input id="s_science" name="score_science" type="number" min="0" max="5" step="1" value="0"></div>
+          </div>
           <p class="hint" style="margin-top:8px">
             The anchors for each criterion are on the
             <a href="/fidelity-index.html">fidelity index page</a>.

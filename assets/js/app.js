@@ -513,13 +513,17 @@ var DL = {
 
 /* ───────────────────────── submission form ───────────────────────── */
 
+/* The score inputs are static in submit.html so Netlify detects them at deploy
+   time. Here we only add the anchor tooltips and reset values. */
 function renderScoreInputs() {
-  var el = $('#scoreInputs'); if (!el) return;
-  el.innerHTML = AFI.CRITERIA.map(function (c) {
-    return '<div class="field"><label for="s_' + c.key + '" title="' + esc(c.detail) + '">' +
-      c.code + ' · ' + esc(c.name.split(' ')[0]) + '</label>' +
-      '<input id="s_' + c.key + '" name="score_' + c.key + '" type="number" min="0" max="5" step="1" value="0"></div>';
-  }).join('');
+  if (!$('#scoreInputs')) return;
+  AFI.CRITERIA.forEach(function (c) {
+    var input = $('#s_' + c.key);
+    if (!input) return;
+    input.value = 0;
+    var label = $('label[for="s_' + c.key + '"]');
+    if (label) label.title = c.name + ' — ' + c.short;
+  });
 }
 
 function readForm() {
