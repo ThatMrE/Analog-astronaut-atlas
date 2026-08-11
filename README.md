@@ -41,7 +41,7 @@ separate gallery page.
 Conditions 1 to 3 set the minimum. Conditions 4 and 5 separate a mission from a site.
 
 1. **A crew, living the mission.** People occupy the environment continuously, in flight roles.
-2. **A maintained simulation.** The constraints of the target body are enforced, not imagined.
+2. **A maintained simulation.** The habitat enforces the target body's constraints rather than imagining them.
 3. **Real, transferable stressors.** Isolation, confinement, and one genuinely extreme element.
 4. **An operational framework.** Flight plan, procedures, mission support, comms protocol, and
    rules for anomalies and sim break.
@@ -136,7 +136,7 @@ The same three formats download from the site under your current weighting.
 
 ## Accuracy and known gaps
 
-Each record is marked `exact` or `approx`. **Exact** is a published position for the facility.
+Each record carries `exact` or `approx`. **Exact** means a published position for the facility.
 **Approx** is the settlement, crater, valley or campus that hosts it, usually correct to a few
 kilometers, sometimes because the operator publishes nothing more precise. Do not navigate by
 this map.
