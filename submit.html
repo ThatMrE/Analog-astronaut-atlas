@@ -35,15 +35,15 @@
     <div class="grid grid-2" style="align-items:start">
       <div class="form-card">
         <div class="form-note">
-          <b>Two things happen when you submit.</b> The record goes on your own map at once and
-          stays in this browser. It also goes to the maintainers for review. Nothing you submit
-          changes what other visitors see until a person checks it.
+          <b>Two things happen when you submit.</b> The record goes to the atlas datastore on
+          Netlify, where it waits in a review queue. It also appears on your own map at once, so
+          you can see it straight away. A moderator approves it before other visitors see it.
         </div>
         <div class="form-note" id="prefillNote" style="display:none"></div>
 
-        <form id="siteForm" name="analog-site" method="POST" action="/success" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="analog-site">
-          <p class="hidden-form"><label>Leave blank: <input name="bot-field"></label></p>
+        <form id="siteForm" name="analog-site" method="POST" novalidate>
+          <p class="hidden-form" aria-hidden="true"><label>Leave blank: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <noscript><p class="msg err" style="display:block">This form needs JavaScript. It sends your record to the atlas API.</p></noscript>
 
           <div class="field">
             <label for="f_kind">Submission type</label>
@@ -164,6 +164,11 @@
             <a href="/fidelity-index.html">fidelity index page</a>.
           </p>
 
+          <p class="hint" style="margin-top:14px">
+            Your name and email stay in the review queue. They never reach the public map or the
+            downloads. Leave both blank if you prefer.
+          </p>
+
           <div class="field" style="margin-top:16px">
             <label for="f_evidence">Evidence and sources</label>
             <textarea id="f_evidence" name="evidence" placeholder="Mission reports, papers, the station website — anything a reviewer can check."></textarea>
@@ -180,8 +185,6 @@
             </div>
           </div>
 
-          <input type="hidden" name="computed_afi" id="f_afi">
-
           <div class="btn-row" style="margin-top:6px">
             <button type="submit" class="btn btn-primary">Submit</button>
             <button type="button" class="btn" id="addLocalOnly">Add to my map only</button>
@@ -196,6 +199,7 @@
           <p style="margin-bottom:14px">
             Locations you added in this browser. They show on the map in violet and appear in
             filters, ranking and every export. They stay on your device unless you submit the form.
+            Approved community records show in green and reach every visitor.
           </p>
           <div id="localList" style="font-family:var(--mono);font-size:.8rem;color:var(--text-dim)"></div>
           <div class="btn-row">

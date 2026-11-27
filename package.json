@@ -1,0 +1,17 @@
+{
+  "name": "analog-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Analog Atlas: analog astronaut mission locations, mapped and scored.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-data.js",
+    "check": "node scripts/build-data.js && python3 .github/checks/check_links.py && python3 .github/checks/ste_check.py --fail-over 0.5",
+    "test:api": "node scripts/test-submissions.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

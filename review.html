@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review queue — The Analog Atlas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05060c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="submit">
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<div class="page">
+<nav id="shellNav"></nav>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Moderation</p>
+    <h1>Review queue</h1>
+    <p class="lede">
+      Submissions wait here until a moderator acts on them. Paste the moderator token to load a
+      queue. The token stays in this tab only and never reaches the published pages.
+    </p>
+
+    <div class="form-card" style="max-width:620px">
+      <div class="field">
+        <label for="tok">Moderator token</label>
+        <input id="tok" type="password" autocomplete="off" placeholder="ATLAS_ADMIN_TOKEN">
+      </div>
+      <div class="filters-inline" style="margin:0">
+        <select id="queue" aria-label="Queue">
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <button class="btn btn-primary" id="load">Load queue</button>
+        <button class="btn" id="forget">Forget token</button>
+      </div>
+      <div class="msg" id="revMsg" role="status"></div>
+    </div>
+
+    <div id="queueOut" style="margin-top:26px"></div>
+  </div>
+</section>
+
+<footer id="shellFooter"></footer>
+</div>
+
+<script src="/assets/js/standards.js"></script>
+<script src="/assets/js/sites.js"></script>
+<script src="/assets/js/shell.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'analog-atlas:token';
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+
+  function token() { return $('#tok').value.trim(); }
+  function say(kind, text) {
+    var m = $('#revMsg');
+    m.className = 'msg ' + kind;
+    m.textContent = text;
+  }
+
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved) $('#tok').value = saved;
+  } catch (e) { /* private mode */ }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'x-atlas-token': token() }, opts.headers || {});
+    return fetch('/api/submissions' + path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (b) {
+        return { status: r.status, body: b };
+      });
+    });
+  }
+
+  function act(id, action, name) {
+    if (action === 'delete' && !confirm('Delete "' + name + '" for good?')) return;
+    api('/' + id + '/' + action, { method: 'POST' }).then(function (res) {
+      if (res.status === 200) { say('ok', action + ' done: ' + name); load(); }
+      else say('err', (res.body && res.body.error) || ('Failed: ' + res.status));
+    });
+  }
+
+  function card(rec) {
+    var afi = window.AFI ? window.AFI.score({ scores: rec.scores }) : 0;
+    var tier = window.AFI ? window.AFI.tier(afi) : { code: '?' };
+    var bits = [
+      ['Operator', rec.operator], ['Country', rec.country],
+      ['Coordinates', rec.lat + ', ' + rec.lon], ['Environment', rec.env],
+      ['Target', rec.target], ['Status', rec.siteStatus],
+      ['Crew', rec.crew], ['Duration', rec.duration],
+      ['Submitted', rec.createdAt], ['By', rec.submittedBy || '—'],
+      ['Email', rec.email || '—'], ['Type', rec.kind]
+    ].filter(function (p) { return p[1]; });
+
+    return '<article class="card" style="margin-bottom:16px">' +
+      '<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">' +
+        '<h3 style="margin:0">' + esc(rec.name) + '</h3>' +
+        '<span class="afi-tier ' + tier.cls + '">AFI ' + afi.toFixed(1) + ' · ' + tier.code + '</span>' +
+        '<span style="margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--text-faint)">' +
+          esc(rec.id) + '</span>' +
+      '</div>' +
+      (rec.summary ? '<p style="margin-top:10px">' + esc(rec.summary) + '</p>' : '') +
+      '<dl class="kv">' + bits.map(function (p) {
+        return '<dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd>';
+      }).join('') + '</dl>' +
+      (rec.url ? '<p><a href="' + esc(rec.url) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(rec.url) + ' ↗</a></p>' : '') +
+      (rec.evidence ? '<p style="color:var(--text-dim);font-size:.9rem"><b>Evidence:</b> ' +
+        esc(rec.evidence) + '</p>' : '') +
+      '<div class="btn-row">' +
+        '<button class="btn btn-primary" data-act="approve" data-id="' + esc(rec.id) + '" data-name="' + esc(rec.name) + '">Approve</button>' +
+        '<button class="btn" data-act="reject" data-id="' + esc(rec.id) + '" data-name="' + esc(rec.name) + '">Reject</button>' +
+        '<button class="btn" data-act="delete" data-id="' + esc(rec.id) + '" data-name="' + esc(rec.name) + '">Delete</button>' +
+      '</div></article>';
+  }
+
+  function load() {
+    if (!token()) { say('err', 'Paste the moderator token first.'); return; }
+    try { sessionStorage.setItem(KEY, token()); } catch (e) {}
+    var q = $('#queue').value;
+    say('ok', 'Loading ' + q + '…');
+    api('?review=' + q).then(function (res) {
+      if (res.status === 401) { say('err', 'That token was refused.'); return; }
+      if (res.status === 503) { say('err', 'Set ATLAS_ADMIN_TOKEN in the Netlify site environment first.'); return; }
+      if (res.status !== 200) { say('err', 'Failed: ' + res.status); return; }
+      var rows = res.body.records || [];
+      say('ok', rows.length + ' record' + (rows.length === 1 ? '' : 's') + ' in ' + q + '.');
+      $('#queueOut').innerHTML = rows.length
+        ? rows.map(card).join('')
+        : '<p class="lede">Nothing in this queue.</p>';
+      Array.prototype.forEach.call($('#queueOut').querySelectorAll('[data-act]'), function (b) {
+        b.addEventListener('click', function () {
+          act(b.getAttribute('data-id'), b.getAttribute('data-act'), b.getAttribute('data-name'));
+        });
+      });
+    });
+  }
+
+  $('#load').addEventListener('click', load);
+  $('#tok').addEventListener('keydown', function (e) { if (e.key === 'Enter') load(); });
+  $('#forget').addEventListener('click', function () {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    $('#tok').value = '';
+    $('#queueOut').innerHTML = '';
+    say('ok', 'Token cleared from this tab.');
+  });
+})();
+</script>
+</body>
+</html>

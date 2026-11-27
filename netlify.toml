@@ -3,6 +3,9 @@
   functions = "netlify/functions"
   command = "node scripts/build-data.js"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 [build.processing]
   skip_processing = false
 
@@ -16,6 +19,18 @@
 [[redirects]]
   from = "/imagery.html"
   to = "/method.html"
+  status = 301
+
+# Submissions moved from Netlify Forms to the atlas API, so the old
+# confirmation page is gone.
+[[redirects]]
+  from = "/success"
+  to = "/submit.html"
+  status = 301
+
+[[redirects]]
+  from = "/success.html"
+  to = "/submit.html"
   status = 301
 
 [[headers]]
@@ -36,3 +51,10 @@
   [headers.values]
     Cache-Control = "public, max-age=600"
     Access-Control-Allow-Origin = "*"
+
+# The moderation page is for one person with a token. Keep it out of indexes.
+[[headers]]
+  for = "/review.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

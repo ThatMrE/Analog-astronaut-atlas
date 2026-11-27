@@ -27,7 +27,8 @@ function esc(s) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-function all() { return BASE.concat(localSites); }
+var communitySites = [];
+function all() { return BASE.concat(communitySites, localSites); }
 function afi(site) { return AFI.scoreWith(site, weights); }
 function page() { return document.body.getAttribute('data-page') || ''; }
 
@@ -246,7 +247,7 @@ function drawMarkers(list) {
   list.forEach(function (s) {
     var score = afi(s);
     var t = AFI.tier(score);
-    var col = s.local ? '#9d7bff' : tierColor(t);
+    var col = s.local ? '#9d7bff' : s.community ? '#6fe3a4' : tierColor(t);
     var size = 9 + Math.round(score / 8);
     var pulse = score >= 70 ? ' pulse' : '';
     var icon = L.divIcon({
@@ -278,7 +279,7 @@ function drawList(list) {
     var score = afi(s), t = AFI.tier(score);
     return '<div class="site-item' + (s.id === selectedId ? ' on' : '') + '" data-id="' + esc(s.id) + '">' +
       '<b>' + esc(s.flag || '') + ' ' + esc(s.name) + '</b>' +
-      '<span class="afi-chip" style="background:' + (s.local ? '#9d7bff' : tierColor(t)) + '">' +
+      '<span class="afi-chip" style="background:' + (s.local ? '#9d7bff' : s.community ? '#6fe3a4' : tierColor(t)) + '">' +
       score.toFixed(0) + '</span>' +
       '<small>' + esc(s.country) + ' · ' + esc(ENV_LABEL[s.env] || s.env) + ' · ' + esc(s.status) + '</small>' +
       '</div>';
@@ -410,7 +411,10 @@ function select(id, pan) {
         esc(String(s.url).replace(/^https?:\/\//, '').replace(/\/$/, '')) + ' ↗</a>') : '') +
     '</dl>' +
     (s.local ? '<div class="callout" style="margin-top:14px">Added by you in this browser. ' +
-      'It is not part of the published dataset until reviewed.</div>' : '') +
+      'It is not part of the published dataset until a moderator reviews it.</div>' : '') +
+    (s.community ? '<div class="callout" style="margin-top:14px">A community submission, ' +
+      'approved by a moderator and stored in the atlas datastore. Its scores come from the ' +
+      'submitter, not from the atlas editors.</div>' : '') +
     '<div class="btn-row">' +
       '<a class="btn" href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lon +
         '#map=9/' + s.lat + '/' + s.lon + '" target="_blank" rel="noopener">View on OSM ↗</a>' +
@@ -549,6 +553,31 @@ function readForm() {
   };
 }
 
+/* The record the API stores. Field names match netlify/lib/submissions.mjs. */
+function apiPayload(site) {
+  var f = $('#siteForm');
+  return {
+    kind: f.submission_type ? f.submission_type.value : 'new',
+    name: site.name,
+    operator: site.operator,
+    country: site.country,
+    lat: site.lat,
+    lon: site.lon,
+    env: site.env,
+    target: site.target,
+    siteStatus: site.status,
+    url: site.url,
+    crew: site.crew,
+    duration: site.duration,
+    summary: site.summary,
+    evidence: f.evidence ? f.evidence.value.trim() : '',
+    submittedBy: f.submitted_by ? f.submitted_by.value.trim() : '',
+    email: f.email ? f.email.value.trim() : '',
+    botField: f['bot-field'] ? f['bot-field'].value : '',
+    scores: site.scores
+  };
+}
+
 function msg(kind, text) {
   var m = $('#formMsg'); if (!m) return;
   m.className = 'msg ' + kind;
@@ -618,30 +647,40 @@ function wireForm() {
     e.preventDefault();
     var s = readForm();
     if (!s || !s.name || !s.country) { msg('err', 'Name, country and valid coordinates are required.'); return; }
-    var afiField = $('#f_afi');
-    if (afiField) afiField.value = AFI.score(s).toFixed(1);
 
-    var body = new URLSearchParams();
-    new FormData(form).forEach(function (v, k) { body.append(k, v); });
+    var btn = form.querySelector('button[type=submit]');
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; }
+    msg('ok', 'Sending…');
 
-    fetch('/', {
+    var done = function (kind, text) {
+      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Submit'; }
+      msg(kind, text);
+    };
+
+    fetch('/api/submissions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body.toString()
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(apiPayload(s))
     }).then(function (r) {
-      addLocal(s);
-      if (r.ok) {
-        msg('ok', 'Received. “' + s.name + '” is on your map now and queued for review.');
+      return r.json().then(function (body) { return { status: r.status, body: body }; });
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 200) {
+        addLocal(s);
+        done('ok', 'Stored. “' + s.name + '” is in the review queue and on your own map now.');
         form.reset(); renderScoreInputs();
-      } else {
-        msg('ok', '“' + s.name + '” was added to your map. The submission endpoint is not ' +
-          'available on this deployment, so it was not sent for review — export your additions ' +
-          'and send them instead.');
+        return;
       }
+      if (res.status === 422 && res.body && res.body.errors) {
+        done('err', 'Check the form: ' + res.body.errors.join(', ') + '.');
+        return;
+      }
+      addLocal(s);
+      done('err', 'The atlas could not store that (' + res.status + '). ' +
+        '“' + s.name + '” stays on your own map. Try again, or export it and send it.');
     }).catch(function () {
       addLocal(s);
-      msg('ok', '“' + s.name + '” was added to your map. It could not be transmitted (offline or ' +
-        'running locally), so nothing was sent for review.');
+      done('err', 'No answer from the atlas. “' + s.name + '” stays on your own map. ' +
+        'Check your connection and try again.');
     });
   });
 
@@ -870,6 +909,22 @@ function wireHashDeepLink() {
   window.addEventListener('hashchange', open);
 }
 
+/* Approved community submissions, served by the API from the Netlify store. */
+function loadCommunity() {
+  return fetch('/api/submissions', { headers: { accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !Array.isArray(j.sites) || !j.sites.length) return;
+      communitySites = j.sites.filter(function (s) {
+        return s && typeof s.lat === 'number' && typeof s.lon === 'number' && s.name;
+      });
+      buildFilters(); refresh(); drawStats();
+      var n = $('#communityCount');
+      if (n) n.textContent = String(communitySites.length);
+    })
+    .catch(function () { /* the published dataset still renders */ });
+}
+
 function boot() {
   renderDefinition();
   renderCriteria();
@@ -889,6 +944,7 @@ function boot() {
   drawStats();
   loadImagery();
   wireHashDeepLink();
+  loadCommunity();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

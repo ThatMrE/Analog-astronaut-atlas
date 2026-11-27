@@ -20,6 +20,7 @@ Static site. No framework, no runtime dependencies. It deploys to Netlify.
 | `ranking.html` | Every site in one sortable table, all criterion scores shown |
 | `submit.html` | Add a location, correct a coordinate, or challenge a score |
 | `method.html` | Where the scores come from, imagery credits, and where to distrust it all |
+| `review.html` | Moderation queue, token-gated, left out of search indexes |
 
 Every page opens with a photographic hero and carries more images through the body. There is no
 separate gallery page.
@@ -75,19 +76,55 @@ behavioral health, surface operations, field science. Your weighting stays in yo
 
 ## Submitting and updating locations
 
-The submission panel does two things:
+Submissions go to a datastore on Netlify, not to a mailbox. The submission panel does two things:
 
-- **Adds the location to your own map at once.** It stays in `localStorage`, draws in violet, and
-  appears in filters, ranking and every export. Nothing leaves your browser.
-- **Sends it for review** through [Netlify Forms](https://docs.netlify.com/forms/setup/), form name
-  `analog-site`. A person checks it against your evidence before it joins the public dataset.
+- **Stores the record** through `POST /api/submissions`, a Netlify Function backed by
+  [Netlify Blobs](https://docs.netlify.com/build/data-and-storage/netlify-blobs/). The record
+  lands in a `pending/` queue.
+- **Adds it to your own map at once**, in `localStorage`, drawn in violet, so you see it without
+  waiting for a moderator.
 
-Submissions appear under **Forms** in the Netlify dashboard. Nothing a visitor submits changes what
-other visitors see. To accept one, add it to `assets/js/sites.js` and push.
-`scripts/build-data.js` regenerates the exports on deploy.
+A moderator opens `/review.html`, pastes the token, and approves or rejects each record. Approved
+records move to `approved/`, and `GET /api/submissions` serves them to every visitor's map in
+green. Contact fields never reach that feed: the public shape drops `email`, `evidence` and
+`submittedBy`.
 
-If the endpoint is unavailable, from `file://`, another host, or offline, the site says so and
-keeps the local copy. It does not pretend the submission went anywhere.
+### API
+
+| Route | Who | What it does |
+|---|---|---|
+| `POST /api/submissions` | anyone | Validates and queues one record |
+| `GET /api/submissions` | anyone | Approved records, shaped for the map |
+| `GET /api/submissions?review=pending` | moderator | Lists a queue |
+| `POST /api/submissions/:id/approve` | moderator | Moves a record into the public feed |
+| `POST /api/submissions/:id/reject` | moderator | Moves it out |
+| `POST /api/submissions/:id/delete` | moderator | Removes it |
+
+Moderator routes read an `x-atlas-token` header and compare it against `ATLAS_ADMIN_TOKEN` in the
+site environment. With that variable unset, moderator routes answer 503 and the public routes keep
+working.
+
+Validation caps every field, clamps each score to 0–5, rejects coordinates outside their range,
+and checks the URL and email shapes. A filled honeypot answers 200 and stores nothing, so a bot
+learns nothing from the reply. Bodies over 16 KB answer 413.
+
+`npm run test:api` drives all 21 branches against an in-memory store, with no Netlify and no
+network.
+
+### Setting the moderator token
+
+```bash
+netlify env:set ATLAS_ADMIN_TOKEN "$(openssl rand -hex 24)"
+```
+
+Or add it under **Site configuration → Environment variables**. Then open `/review.html`.
+
+### Why Blobs and not Postgres
+
+Netlify DB needs a credit-based plan and provisions on deploy, and a failed migration blocks
+publishing. These records are append-only documents with no joins and no counters, which is what
+Blobs is for. Moving to Netlify DB later means rewriting one file, `netlify/functions/submissions.mjs`,
+because `netlify/lib/submissions.mjs` already holds the validation and the public shape.
 
 ## Deploying to Netlify
 
@@ -104,8 +141,8 @@ npm i -g netlify-cli
 netlify deploy --build --prod
 ```
 
-Netlify detects the form at deploy time from the static `<form data-netlify="true">` in
-`submit.html`.
+The build installs `@netlify/blobs` from `package.json`, and Netlify picks up the function under
+`netlify/functions/`. Set `ATLAS_ADMIN_TOKEN` before you moderate.
 
 ## Imagery
 
