@@ -814,8 +814,18 @@ function loadImagery() {
 }
 
 function loadPexels() {
+  /* The function answers 501 until PEXELS_API_KEY is set. Remember that for
+     the session so the other pages do not repeat a request that cannot work. */
+  try { if (sessionStorage.getItem('analog-atlas:pexels') === 'off') return; } catch (e) {}
+
   fetch('/.netlify/functions/pexels?query=' + encodeURIComponent('desert night sky stars'))
-    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (r) {
+      if (!r.ok) {
+        try { sessionStorage.setItem('analog-atlas:pexels', 'off'); } catch (e) {}
+        return null;
+      }
+      return r.json();
+    })
     .then(function (j) {
       if (!j || !j.photos || !j.photos.length) return;
       var g = $('#pexelsStrip'); if (!g) return;
@@ -832,7 +842,9 @@ function loadPexels() {
         g.appendChild(fig);
       });
     })
-    .catch(function () { /* not configured — expected */ });
+    .catch(function () {
+      try { sessionStorage.setItem('analog-atlas:pexels', 'off'); } catch (e) {}
+    });
 }
 
 /* ───────────────────────── wiring ───────────────────────── */
