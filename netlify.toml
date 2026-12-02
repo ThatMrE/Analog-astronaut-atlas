@@ -9,6 +9,20 @@
 [build.processing]
   skip_processing = false
 
+# One canonical address. The atlas answers on both atlas.elliotroth.com and
+# analog-astronaut.netlify.app, which leaves two indexable copies of every
+# page, so the Netlify subdomain redirects to the custom domain.
+#
+# This matches the host exactly, so deploy previews
+# (deploy-preview-N--analog-astronaut.netlify.app) and branch deploys
+# (main--analog-astronaut.netlify.app) are different hosts and keep working.
+# It must stay first: force = true, and a redirect earlier in the file wins.
+[[redirects]]
+  from = "https://analog-astronaut.netlify.app/*"
+  to = "https://atlas.elliotroth.com/:splat"
+  status = 301
+  force = true
+
 # The gallery page is gone. Imagery now runs through every page, and the
 # credits sit on the method page.
 [[redirects]]
