@@ -225,9 +225,14 @@ function initMap() {
   map.on('click', function () { map.scrollWheelZoom.enable(); });
   map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd', maxZoom: 19
+  /* OpenStreetMap's own tiles: open data, open source, and no API key.
+     CARTO's basemaps began answering 200 with an "API KEY REQUIRED" watermark
+     image, so the map looked blank while every request still reported success.
+     OSM ships a light map; .leaflet-tile-pane darkens it in CSS to match the
+     theme, which leaves markers and popups untouched. */
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
   }).addTo(map);
 
   markerLayer = L.layerGroup().addTo(map);
