@@ -330,6 +330,12 @@ input[type=range] {
 
 #map { min-height: 660px; height: 100%; background: #070a14; }
 .leaflet-container { background: #070a14 !important; font-family: var(--sans); }
+/* OSM ships a light basemap. Invert it for the dark theme, then rotate the hue
+   back so water reads blue rather than orange. Scoped to the tile pane so
+   markers, popups and controls keep their own colours. */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7);
+}
 .leaflet-popup-content-wrapper, .leaflet-popup-tip {
   background: var(--panel); color: var(--text); border: 1px solid var(--line);
   box-shadow: var(--shadow); border-radius: var(--radius-sm);
