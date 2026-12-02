@@ -74,7 +74,7 @@ function buildFooter() {
         '</ul></div>' +
         '<div><h4>Credits</h4><ul>' +
           '<li>Map data © OpenStreetMap contributors</li>' +
-          '<li>Tiles © CARTO</li>' +
+          '<li>Tiles © OpenStreetMap contributors</li>' +
           '<li>Imagery courtesy NASA</li>' +
         '</ul></div>' +
       '</div>' +
