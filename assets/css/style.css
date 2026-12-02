@@ -515,7 +515,12 @@ footer a { color: var(--text-dim); }
 /* iOS Safari zooms the page when a focused control is under 16px.
    Below the tablet breakpoint every control goes to 16px so a tap on a
    filter or a form field never rescales the page. */
-@media (max-width: 760px) {
+/* Width alone missed tablets: an iPad is 768px, so it fell outside a
+   760px query while still being a touch device, leaving its fields at
+   12.8px (which iOS Safari zooms into on focus) and under 44px tall.
+   Key this block on a coarse pointer as well as on width. The burger
+   nav stays width-only, so a tablet keeps the full nav. */
+@media (max-width: 760px), (pointer: coarse) {
   .filters input[type=search],
   .filters select,
   .filters-inline input[type=search],
