@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Method — The Analog Atlas</title>
 <meta name="description" content="How the fidelity scores were made, what the coordinates mean, what the atlas includes, and the sources behind it.">
+<link rel="canonical" href="https://atlas.elliotroth.com/method.html">
 <meta name="theme-color" content="#05060c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<meta property="og:site_name" content="The Analog Atlas">
+<meta property="og:title" content="Method — The Analog Atlas">
+<meta property="og:description" content="How the fidelity scores were made, what the coordinates mean, what the atlas includes, and the sources behind it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atlas.elliotroth.com/method.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Method — The Analog Atlas">
+<meta name="twitter:description" content="How the fidelity scores were made, what the coordinates mean, what the atlas includes, and the sources behind it.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body data-page="method">
@@ -88,7 +97,7 @@
     <div class="callout" style="margin-top:18px">
       Pexels needs an API key, so it runs through a serverless function. Set
       <code>PEXELS_API_KEY</code> in the Netlify environment and a Pexels strip appends itself here.
-      Leave it unset and the function returns 501, then the page skips it. The key never reaches
+      Leave it unset and the function answers with an empty list, then the page skips it. The key never reaches
       the browser.
     </div>
 

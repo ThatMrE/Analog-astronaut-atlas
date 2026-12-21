@@ -1,6 +1,8 @@
 # The Analog Atlas
 
-**Live: [analog-astronaut.netlify.app](https://analog-astronaut.netlify.app/)**
+**Live: [atlas.elliotroth.com](https://atlas.elliotroth.com/)**
+
+`analog-astronaut.netlify.app` redirects to that address.
 
 A map of **analog astronaut mission locations** worldwide: the habitats, sealed chambers, caves,
 deserts, ice sheets and undersea stations where people rehearse living on the Moon and Mars. Every
@@ -154,7 +156,7 @@ pages fall back to the star field and the method page says so.
 
 Pexels needs a key, so it runs as an optional serverless proxy. Set `PEXELS_API_KEY` under **Site
 settings → Environment variables** and a Pexels strip appends itself. Leave it unset and the
-function returns 501 and the page skips it. The key never reaches the browser, and only a
+function answers with an empty list and the page skips it. The key never reaches the browser, and only a
 whitelist of queries goes upstream.
 
 NASA material is generally not copyrighted. Read NASA's media usage guidelines before you
@@ -193,8 +195,12 @@ under 2.5.
 
 ## Credits
 
-Map data © OpenStreetMap contributors. Tiles © CARTO. [Leaflet](https://leafletjs.com). Imagery
-courtesy of NASA. Not affiliated with NASA, ESA, the Austrian Space Forum, the Mars Society,
+Map data © OpenStreetMap contributors. Tiles © OpenStreetMap contributors. [Leaflet](https://leafletjs.com).
+Imagery courtesy of NASA. Not affiliated with NASA, ESA, the Austrian Space Forum, the Mars Society,
 analogstandards.space or any operator.
 
-Dataset licensed CC BY 4.0. Attribute "The Analog Atlas".
+## License
+
+The code in this repository is under the MIT license. Copyright 2026 Elliot Roth. See `LICENSE`.
+
+The dataset is CC BY 4.0. Attribute "The Analog Atlas".
