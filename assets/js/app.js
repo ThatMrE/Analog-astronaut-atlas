@@ -33,7 +33,20 @@ function afi(site) { return AFI.scoreWith(site, weights); }
 function page() { return document.body.getAttribute('data-page') || ''; }
 
 function tierColor(t) {
-  return { I: '#6b7690', II: '#7fb3ff', III: '#5ce1e6', IV: '#ffc14d', V: '#ff7a3d' }[t.code] || '#6b7690';
+  if (!tierColor.cache) {
+    var s = getComputedStyle(document.documentElement);
+    var pick = function (name, fallback) {
+      return (s.getPropertyValue(name) || fallback).trim();
+    };
+    tierColor.cache = {
+      I: pick('--t1', '#708aa5'),
+      II: pick('--t2', '#7fb3ff'),
+      III: pick('--t3', '#5ce1e6'),
+      IV: pick('--t4', '#ffc14d'),
+      V: pick('--t5', '#ff7a3d')
+    };
+  }
+  return tierColor.cache[t.code] || tierColor.cache.I;
 }
 
 var ENV_LABEL = {
@@ -218,16 +231,21 @@ function initMap() {
     return;
   }
 
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   map = L.map('map', {
     center: [24, 12], zoom: 2, minZoom: 2, worldCopyJump: true,
-    scrollWheelZoom: false, attributionControl: true
+    scrollWheelZoom: false, attributionControl: true,
+    zoomAnimation: !reduceMotion,
+    fadeAnimation: !reduceMotion,
+    markerZoomAnimation: !reduceMotion
   });
   map.on('click', function () { map.scrollWheelZoom.enable(); });
   map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
 
   /* OpenStreetMap's own tiles: open data, open source, and no API key.
-     CARTO's basemaps began answering 200 with an "API KEY REQUIRED" watermark
-     image, so the map looked blank while every request still reported success.
+     Rechecked December 2026: a CARTO raster tile still answers 200 with an
+     "API KEY REQUIRED" watermark, while tile.openstreetmap.org returns a map.
      OSM ships a light map; .leaflet-tile-pane darkens it in CSS to match the
      theme, which leaves markers and popups untouched. */
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -356,7 +374,7 @@ function radar(site) {
     var o = pt(i, R), l = pt(i, R + 17), s = pt(i, R * (v / 5));
     axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + o[0].toFixed(1) + '" y2="' + o[1].toFixed(1) + '" stroke="#1b2136"/>';
     labels += '<text x="' + l[0].toFixed(1) + '" y="' + (l[1] + 4).toFixed(1) +
-      '" text-anchor="middle" font-size="9" font-family="ui-monospace,monospace" fill="#64708f">' + c.code + '</text>';
+      '" text-anchor="middle" font-size="9" font-family="ui-monospace,monospace" fill="var(--text-faint)">' + c.code + '</text>';
     shape.push(s.map(function (q) { return q.toFixed(1); }).join(','));
   }
   return '<svg class="radar" width="236" height="236" viewBox="0 0 236 236" role="img" aria-label="Fidelity profile">' +
@@ -819,20 +837,23 @@ function loadImagery() {
 }
 
 function loadPexels() {
-  /* The function answers 501 until PEXELS_API_KEY is set. Remember that for
-     the session so the other pages do not repeat a request that cannot work. */
+  /* Without PEXELS_API_KEY the function answers 200 and configured:false.
+     Remember that for the session so the other pages do not ask again.
+     A 200 keeps the missing key out of the console. */
   try { if (sessionStorage.getItem('analog-atlas:pexels') === 'off') return; } catch (e) {}
+
+  function pexelsOff() {
+    try { sessionStorage.setItem('analog-atlas:pexels', 'off'); } catch (e) {}
+  }
 
   fetch('/.netlify/functions/pexels?query=' + encodeURIComponent('desert night sky stars'))
     .then(function (r) {
-      if (!r.ok) {
-        try { sessionStorage.setItem('analog-atlas:pexels', 'off'); } catch (e) {}
-        return null;
-      }
+      if (!r.ok) { pexelsOff(); return null; }
       return r.json();
     })
     .then(function (j) {
-      if (!j || !j.photos || !j.photos.length) return;
+      if (!j || j.configured === false) { pexelsOff(); return; }
+      if (!j.photos || !j.photos.length) return;
       var g = $('#pexelsStrip'); if (!g) return;
       g.hidden = false;
       j.photos.slice(0, 4).forEach(function (p) {
@@ -847,9 +868,7 @@ function loadPexels() {
         g.appendChild(fig);
       });
     })
-    .catch(function () {
-      try { sessionStorage.setItem('analog-atlas:pexels', 'off'); } catch (e) {}
-    });
+    .catch(function () { pexelsOff(); });
 }
 
 /* ───────────────────────── wiring ───────────────────────── */

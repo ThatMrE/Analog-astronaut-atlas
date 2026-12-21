@@ -2,8 +2,9 @@
  * Optional Pexels image proxy.
  *
  * Set PEXELS_API_KEY in the Netlify site environment to enable the Pexels strip
- * in the gallery. Without a key this returns 501 and the front end silently
- * skips Pexels — the NASA Image and Video Library remains the primary source.
+ * in the gallery. Without a key this answers 200 with configured:false, so the
+ * browser stays quiet and the page skips Pexels. The NASA Image and Video
+ * Library remains the primary source.
  *
  * The key is never exposed to the browser; only whitelisted, curated queries
  * are forwarded upstream.
@@ -25,7 +26,14 @@ const ALLOWED = [
 exports.handler = async function (event) {
   const key = process.env.PEXELS_API_KEY;
   if (!key) {
-    return json(501, { error: 'PEXELS_API_KEY not configured', photos: [] });
+    return {
+      statusCode: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store'
+      },
+      body: JSON.stringify({ configured: false, photos: [] })
+    };
   }
 
   const requested = (event.queryStringParameters || {}).query || ALLOWED[0];
