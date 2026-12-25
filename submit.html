@@ -16,6 +16,9 @@
 <meta name="twitter:title" content="Submit a location — The Analog Atlas">
 <meta name="twitter:description" content="Add an analog astronaut mission location, correct a coordinate, or challenge a fidelity score.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body data-page="submit">
@@ -78,6 +81,19 @@
               <label for="f_country">Country *</label>
               <input id="f_country" name="country" required placeholder="e.g. Poland">
             </div>
+          </div>
+
+          <div class="field" id="placeFinder">
+            <label for="f_place">Find the place</label>
+            <div class="place-search">
+              <input id="f_place" type="search" autocomplete="off"
+                     placeholder="An address, a town, a mountain, a research station">
+              <button type="button" class="btn" id="placeGo">Search</button>
+            </div>
+            <div class="place-results" id="placeResults" hidden></div>
+            <div id="pickMap" class="pick-map"></div>
+            <p class="hint" id="pickReadout">Search for a place, or click the map, to set the position.
+              You can drag the pin to adjust it. The boxes below stay editable if you already have the numbers.</p>
           </div>
 
           <div class="filter-row">
@@ -241,6 +257,8 @@
 <footer id="shellFooter"></footer>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="/assets/js/standards.js"></script>
 <script src="/assets/js/sites.js"></script>
 <script src="/assets/js/shell.js"></script>
