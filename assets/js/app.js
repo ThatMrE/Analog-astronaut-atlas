@@ -654,6 +654,149 @@ function prefillFromQuery() {
   }
 }
 
+/* ── Place finder on the submit page ──────────────────────────────────
+   Coordinates were the hardest field to fill: a submitter had to find a
+   decimal pair somewhere else and paste it in. This searches
+   OpenStreetMap's Nominatim geocoder, drops a pin, and writes the numbers
+   for them. The two inputs stay editable, and every step below degrades
+   on its own, so a blocked CDN or a geocoder outage still leaves a form
+   that can be filled by hand.
+
+   Nominatim asks callers to stay under one request a second and to
+   identify themselves. The browser sends a Referer, SEARCH_GAP holds the
+   interval, and a search runs only on Enter or the button, never on a
+   keystroke. */
+var NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+var SEARCH_GAP = 1100;
+var lastSearchAt = 0;
+var pickMap = null, pickPin = null;
+
+function writeCoords(lat, lon, label, country) {
+  var la = $('#f_lat'), lo = $('#f_lon');
+  if (!la || !lo) return;
+  lat = Math.round(lat * 1e6) / 1e6;
+  lon = Math.round(lon * 1e6) / 1e6;
+  la.value = lat; lo.value = lon;
+  var c = $('#f_country');
+  if (c && !c.value.trim() && country) c.value = country;
+  var out = $('#pickReadout');
+  if (out) out.textContent = (label ? label + ' · ' : '') + lat + ', ' + lon;
+}
+
+function placePin(lat, lon, zoom) {
+  if (!pickMap) return;
+  if (!pickPin) {
+    pickPin = L.marker([lat, lon], { draggable: true }).addTo(pickMap);
+    /* Dragging writes the numbers but never moves the view, or the map
+       would slide out from under the pointer mid-drag. */
+    pickPin.on('dragend', function () {
+      var p = pickPin.getLatLng();
+      writeCoords(p.lat, p.lng, 'Pin moved', '');
+    });
+  } else {
+    pickPin.setLatLng([lat, lon]);
+  }
+  if (zoom) pickMap.setView([lat, lon], zoom);
+}
+
+function showResults(html) {
+  var box = $('#placeResults'); if (!box) return;
+  box.innerHTML = html; box.hidden = false;
+}
+
+function renderPlaces(rows) {
+  if (!rows.length) {
+    showResults('<p class="hint">Nothing found. Try a wider place name, or type the coordinates below.</p>');
+    return;
+  }
+  showResults(rows.map(function (r) {
+    var country = (r.address && r.address.country) || '';
+    return '<button type="button" class="place-hit"' +
+      ' data-lat="' + r.lat + '" data-lon="' + r.lon + '"' +
+      ' data-country="' + esc(country) + '"' +
+      ' data-label="' + esc((r.name || r.display_name || '').split(',')[0]) + '">' +
+      '<b>' + esc((r.display_name || '').split(',')[0]) + '</b>' +
+      '<span>' + esc(r.display_name || '') + '</span></button>';
+  }).join(''));
+}
+
+function searchPlace() {
+  var input = $('#f_place'); if (!input) return;
+  var text = input.value.trim();
+  if (text.length < 3) { showResults('<p class="hint">Type at least three characters.</p>'); return; }
+
+  showResults('<p class="hint">Searching…</p>');
+  var wait = Math.max(0, SEARCH_GAP - (Date.now() - lastSearchAt));
+  setTimeout(function () {
+    lastSearchAt = Date.now();
+    fetch(NOMINATIM + '?format=jsonv2&limit=5&addressdetails=1&q=' + encodeURIComponent(text))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(renderPlaces)
+      .catch(function () {
+        showResults('<p class="hint">The place search did not answer. Type the coordinates below.</p>');
+      });
+  }, wait);
+}
+
+function initPlacePicker() {
+  if (!$('#placeFinder')) return;
+
+  var go = $('#placeGo');
+  if (go) go.addEventListener('click', searchPlace);
+
+  var input = $('#f_place');
+  /* The field sits inside the form, so Enter would submit the whole
+     submission instead of running a search. */
+  if (input) input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); searchPlace(); }
+  });
+
+  var box = $('#placeResults');
+  if (box) box.addEventListener('click', function (e) {
+    var hit = e.target.closest('[data-lat]'); if (!hit) return;
+    var lat = parseFloat(hit.getAttribute('data-lat'));
+    var lon = parseFloat(hit.getAttribute('data-lon'));
+    writeCoords(lat, lon, hit.getAttribute('data-label'), hit.getAttribute('data-country'));
+    placePin(lat, lon, 11);
+    box.hidden = true;
+  });
+
+  var el = $('#pickMap');
+  if (!el) return;
+  if (typeof L === 'undefined') {           /* Leaflet blocked: lose the map, keep the search */
+    el.style.display = 'none';
+    return;
+  }
+
+  pickMap = L.map('pickMap', {
+    center: [20, 0], zoom: 1, minZoom: 1,
+    scrollWheelZoom: false, attributionControl: true
+  });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
+  }).addTo(pickMap);
+  pickMap.on('click', function (e) {
+    writeCoords(e.latlng.lat, e.latlng.lng, 'Picked on the map', '');
+    placePin(e.latlng.lat, e.latlng.lng, null);
+  });
+
+  /* Typing in the number boxes, or arriving from a "better coordinates"
+     link, still moves the pin. */
+  ['#f_lat', '#f_lon'].forEach(function (sel) {
+    var f = $(sel);
+    if (f) f.addEventListener('change', function () {
+      var la = parseFloat($('#f_lat').value), lo = parseFloat($('#f_lon').value);
+      if (isFinite(la) && isFinite(lo)) placePin(la, lo, 9);
+    });
+  });
+
+  var la0 = $('#f_lat'), lo0 = $('#f_lon');
+  if (la0 && la0.value && lo0 && lo0.value) {
+    placePin(parseFloat(la0.value), parseFloat(lo0.value), 9);
+  }
+}
+
 function wireForm() {
   var form = $('#siteForm'); if (!form) return;
 
@@ -976,6 +1119,7 @@ function boot() {
   wirePresets();
   wireForm();
   prefillFromQuery();
+  initPlacePicker();
   refresh();
   drawStats();
   loadImagery();
